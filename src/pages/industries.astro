@@ -1,136 +1,145 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Industries — Nadrix Solutions" description="Lubrication systems for automotive, steel, cement, material handling, paper, mining, wind and power, and hydraulic presses, with technology partners INTZA and Woerner." current="industries">
-
-  <!-- Hero card (Figma 502:556 desktop · 514:4603 mobile) — same card as the Systems page -->
-  <section class="sys-hero" aria-labelledby="ind-title">
-    <picture class="sys-hero__media">
-      <source media="(max-width: 767px)" srcset="/assets/images/industries-hero-mobile.jpg">
-      <img class="sys-hero__img" src="/assets/images/industries-hero.jpg" alt="Lubrication pump with an amber oil reservoir mounted on industrial machinery">
-    </picture>
-    <div class="sys-hero__copy">
-      <p class="sys-hero__eyebrow">Industries</p>
-      <h1 class="sys-hero__title" id="ind-title">Lubrication systems<br class="br-desktop"> engineered to keep you moving.</h1>
+<BaseLayout title="Industries — Nadrix Solutions" description="Lubrication systems for automotive, steel, cement, material handling, paper, mining, wind and power, and hydraulic presses, with technology partners INTZA and Woerner." page="industries" current="industries">
+  <section class="page-hero" data-nav="dark" data-drift-box aria-labelledby="industries-title">
+    <img class="page-hero__img" src="/assets/img/hero-industries.jpg" alt="" fetchpriority="high" data-drift="12">
+    <div class="page-hero__copy">
+      <h1 class="page-hero__title" id="industries-title">Lubrication systems<br>engineered to keep you moving.</h1>
+      <p class="page-hero__lead">Eight industries, one approach: systems selected around your equipment, its loads and how your team maintains it.</p>
     </div>
   </section>
 
-  <!-- Industry rows (502:379 desktop · 514:4422 mobile): photo and copy alternate sides -->
-  <div class="ind-list container">
-
-    <article class="ind-row" id="automotive" data-reveal>
-      <div class="ind-row__media"><img src="/assets/images/industry-automotive.jpg" alt="Robotic arms and technicians on a car assembly line" loading="lazy"></div>
-      <div class="ind-row__body">
-        <h2 class="ind-row__title">Automotive</h2>
-        <p class="ind-row__tagline">Keep every stage of production moving.</p>
-        <p class="ind-row__desc">Lubrication for assembly equipment, presses and conveyor systems helps support consistent movement across demanding production lines.</p>
-        <p class="ind-row__tags">Presses · Assembly lines · Conveyors</p>
-        <p class="ind-row__label">Technology partner</p>
-        <div class="ind-row__partners">
-          <a class="ind-partner" href="https://intza.com" target="_blank" rel="noopener"><span class="ind-partner__logo">INTZA</span><span class="ind-partner__visit">Visit <u>intza.com</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-          <a class="ind-partner" href="https://www.woerner.de" target="_blank" rel="noopener"><span class="ind-partner__logo">WOERNER</span><span class="ind-partner__visit">Visit <u>woerner.de</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-        </div>
+  <section class="ind" aria-label="Industries we serve">
+    <div class="container ind__grid">
+      <nav class="ind-index" aria-label="Industries on this page">
+        <ol class="ind-index__list">
+          <li><a class="ind-index__link" href="#ind-automotive">Automotive</a></li>
+          <li><a class="ind-index__link" href="#ind-steel">Steel / Metal Processing</a></li>
+          <li><a class="ind-index__link" href="#ind-cement">Cement</a></li>
+          <li><a class="ind-index__link" href="#ind-material-handling">Material handling</a></li>
+          <li><a class="ind-index__link" href="#ind-paper">Paper machines</a></li>
+          <li><a class="ind-index__link" href="#ind-mining">Mining</a></li>
+          <li><a class="ind-index__link" href="#ind-wind">Wind – Power &amp; Railway</a></li>
+          <li><a class="ind-index__link" href="#ind-hydraulic-presses">Hydraulic presses</a></li>
+        </ol>
+      </nav>
+      <div class="ind-rows">
+        <article class="ind-row" id="ind-automotive" aria-labelledby="ind-automotive-title">
+          <div class="ind-row__media" data-reveal><img src="/assets/img/ind-automotive.jpg" alt="Automotive assembly line with robotic arms" width="680" height="400" loading="eager"></div>
+          <div class="ind-row__body" data-reveal>
+            <h2 class="ind-row__name" id="ind-automotive-title">Automotive</h2>
+            <p class="ind-row__tag">Keep every stage of production moving.</p>
+            <ul class="ind-row__uses" aria-label="Where we lubricate"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Presses</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Assembly lines</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Conveyors</li></ul>
+            <p class="ind-row__desc">Lubrication for assembly equipment, presses and conveyor systems helps support consistent movement across demanding production lines.</p>
+            <p class="ind-row__label">Technology partners</p>
+            <div class="ind-row__actions">
+              <a class="btn btn--outline btn--sm" href="https://intza.com" target="_blank" rel="noopener">Visit intza.com <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--outline btn--sm" href="https://www.woerner.de" target="_blank" rel="noopener">Visit woerner.de <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--dark btn--sm" href="/contact">Discuss your application</a>
+            </div>
+          </div>
+        </article>
+        <article class="ind-row ind-row--flip" id="ind-steel" aria-labelledby="ind-steel-title">
+          <div class="ind-row__media" data-reveal><img src="/assets/img/ind-steel-in.jpg" alt="Two engineers in hard hats checking a machine and its lubrication lines" width="680" height="400" loading="eager"></div>
+          <div class="ind-row__body" data-reveal>
+            <h2 class="ind-row__name" id="ind-steel-title">Steel / Metal Processing</h2>
+            <p class="ind-row__tag">Built around demanding metal-forming processes.</p>
+            <ul class="ind-row__uses" aria-label="Where we lubricate"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Stamping</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Forming</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Forging</li></ul>
+            <p class="ind-row__desc">Controlled oil application supports stamping, pressing and forging operations, where reliable coverage matters to both the process and the finished part.</p>
+            <p class="ind-row__label">Technology partner</p>
+            <div class="ind-row__actions">
+              <a class="btn btn--outline btn--sm" href="https://intza.com" target="_blank" rel="noopener">Visit intza.com <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--dark btn--sm" href="/contact">Discuss your application</a>
+            </div>
+          </div>
+        </article>
+        <article class="ind-row" id="ind-cement" aria-labelledby="ind-cement-title">
+          <div class="ind-row__media" data-reveal><img src="/assets/img/ind-cement.jpg" alt="A cement plant with conveyors and stockpiles" width="680" height="400" loading="lazy"></div>
+          <div class="ind-row__body" data-reveal>
+            <h2 class="ind-row__name" id="ind-cement-title">Cement</h2>
+            <p class="ind-row__tag">Keep moving through dust, heat and heavy loads.</p>
+            <ul class="ind-row__uses" aria-label="Where we lubricate"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kilns</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mills</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Material handling</li></ul>
+            <p class="ind-row__desc">Centralized lubrication delivers lubricant to critical points in demanding cement-production environments, helping reduce wear and maintenance interruptions.</p>
+            <p class="ind-row__label">Technology partner</p>
+            <div class="ind-row__actions">
+              <a class="btn btn--outline btn--sm" href="https://www.woerner.de" target="_blank" rel="noopener">Visit woerner.de <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--dark btn--sm" href="/contact">Discuss your application</a>
+            </div>
+          </div>
+        </article>
+        <article class="ind-row ind-row--flip" id="ind-material-handling" aria-labelledby="ind-material-handling-title">
+          <div class="ind-row__media" data-reveal><img src="/assets/img/ind-material-handling-racks.jpg" alt="Stacked wire cages and parts racks in a factory warehouse" width="680" height="400" loading="lazy"></div>
+          <div class="ind-row__body" data-reveal>
+            <h2 class="ind-row__name" id="ind-material-handling-title">Material handling</h2>
+            <p class="ind-row__tag">Precision starts with consistent lubrication.</p>
+            <ul class="ind-row__uses" aria-label="Where we lubricate"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>CNC machines</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Guides</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cutting tools</li></ul>
+            <p class="ind-row__desc">Single-line and oil-air lubrication solutions for machine components, including high-speed spindle bearings.</p>
+            <p class="ind-row__label">Technology partners</p>
+            <div class="ind-row__actions">
+              <a class="btn btn--outline btn--sm" href="https://intza.com" target="_blank" rel="noopener">Visit intza.com <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--outline btn--sm" href="https://www.woerner.de" target="_blank" rel="noopener">Visit woerner.de <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--dark btn--sm" href="/contact">Discuss your application</a>
+            </div>
+          </div>
+        </article>
+        <article class="ind-row" id="ind-paper" aria-labelledby="ind-paper-title">
+          <div class="ind-row__media" data-reveal><img src="/assets/img/ind-paper.jpg" alt="A large paper roll on a paper machine" width="680" height="400" loading="lazy"></div>
+          <div class="ind-row__body" data-reveal>
+            <h2 class="ind-row__name" id="ind-paper-title">Paper machines</h2>
+            <p class="ind-row__tag">Support the entire production journey.</p>
+            <ul class="ind-row__uses" aria-label="Where we lubricate"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Wet sections</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Dryers</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Gearboxes</li></ul>
+            <p class="ind-row__desc">Oil circulation and distribution systems support paper-machine sections and gearboxes, with lubrication needs extending from pulp preparation to finishing.</p>
+            <p class="ind-row__label">Technology partner</p>
+            <div class="ind-row__actions">
+              <a class="btn btn--outline btn--sm" href="https://www.woerner.de" target="_blank" rel="noopener">Visit woerner.de <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--dark btn--sm" href="/contact">Discuss your application</a>
+            </div>
+          </div>
+        </article>
+        <article class="ind-row ind-row--flip" id="ind-mining" aria-labelledby="ind-mining-title">
+          <div class="ind-row__media" data-reveal><img src="/assets/img/ind-mining.jpg" alt="An excavator loading a mining truck" width="680" height="400" loading="lazy"></div>
+          <div class="ind-row__body" data-reveal>
+            <h2 class="ind-row__name" id="ind-mining-title">Mining</h2>
+            <p class="ind-row__tag">Lubrication for hard-working equipment.</p>
+            <ul class="ind-row__uses" aria-label="Where we lubricate"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Heavy equipment</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bearings</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Conveyors</li></ul>
+            <p class="ind-row__desc">Explore centralized lubrication for mining applications, with system selection guided by equipment loads, operating conditions and access for maintenance.</p>
+            <p class="ind-row__label">Technology partner</p>
+            <div class="ind-row__actions">
+              <a class="btn btn--outline btn--sm" href="https://intza.com" target="_blank" rel="noopener">Visit intza.com <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--dark btn--sm" href="/contact">Discuss your application</a>
+            </div>
+          </div>
+        </article>
+        <article class="ind-row" id="ind-wind" aria-labelledby="ind-wind-title">
+          <div class="ind-row__media" data-reveal><img src="/assets/img/ind-wind.jpg" alt="Wind turbines across open land" width="680" height="400" loading="lazy"></div>
+          <div class="ind-row__body" data-reveal>
+            <h2 class="ind-row__name" id="ind-wind-title">Wind – Power &amp; Railway</h2>
+            <p class="ind-row__tag">Reliable movement. Sustained generation.</p>
+            <ul class="ind-row__uses" aria-label="Where we lubricate"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Wind energy</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Power generation</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rotating equipment</li></ul>
+            <p class="ind-row__desc">Explore lubrication for energy and environmental applications, including wind turbines, where dependable operation and maintenance access are essential.</p>
+            <p class="ind-row__label">Technology partner</p>
+            <div class="ind-row__actions">
+              <a class="btn btn--outline btn--sm" href="https://www.woerner.de" target="_blank" rel="noopener">Visit woerner.de <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--dark btn--sm" href="/contact">Discuss your application</a>
+            </div>
+          </div>
+        </article>
+        <article class="ind-row ind-row--flip" id="ind-hydraulic-presses" aria-labelledby="ind-hydraulic-presses-title">
+          <div class="ind-row__media" data-reveal><img src="/assets/img/ind-hydraulic-presses.jpg" alt="A line of hydraulic presses in a factory" width="680" height="400" loading="lazy"></div>
+          <div class="ind-row__body" data-reveal>
+            <h2 class="ind-row__name" id="ind-hydraulic-presses-title">Hydraulic presses</h2>
+            <p class="ind-row__tag">Different applications. The same attention to detail.</p>
+            <ul class="ind-row__uses" aria-label="Where we lubricate"><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Metal forming</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Stamping</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Deep drawing</li><li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Forging</li></ul>
+            <p class="ind-row__desc">Lubrication solutions for hydraulic presses, helping reduce friction and wear for smooth, reliable operation.</p>
+            <p class="ind-row__label">Technology partner</p>
+            <div class="ind-row__actions">
+              <a class="btn btn--outline btn--sm" href="https://intza.com" target="_blank" rel="noopener">Visit intza.com <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn--dark btn--sm" href="/contact">Discuss your application</a>
+            </div>
+          </div>
+        </article>
       </div>
-    </article>
-
-    <article class="ind-row" id="steel" data-reveal>
-      <div class="ind-row__media"><img src="/assets/images/industry-steel.jpg" alt="Worker in a hard hat handling steel tubes in a metal-processing plant" loading="lazy"></div>
-      <div class="ind-row__body">
-        <h2 class="ind-row__title">Steel / Metal Processing</h2>
-        <p class="ind-row__tagline">Built around demanding metal-forming processes.</p>
-        <p class="ind-row__desc">Controlled oil application supports stamping, pressing and forging operations, where reliable coverage matters to both the process and the finished part.</p>
-        <p class="ind-row__tags">Stamping · Forming · Forging</p>
-        <p class="ind-row__label">Technology partner</p>
-        <div class="ind-row__partners">
-          <a class="ind-partner" href="https://intza.com" target="_blank" rel="noopener"><span class="ind-partner__logo">INTZA</span><span class="ind-partner__visit">Visit <u>intza.com</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="ind-row" id="cement" data-reveal>
-      <div class="ind-row__media"><img src="/assets/images/industry-cement.jpg" alt="Aerial view of a quarry with conveyor belts, stockpiles and an excavator" loading="lazy"></div>
-      <div class="ind-row__body">
-        <h2 class="ind-row__title">Cement</h2>
-        <p class="ind-row__tagline">Keep moving through dust, heat and heavy loads.</p>
-        <p class="ind-row__desc">Centralized lubrication delivers lubricant to critical points in demanding cement-production environments, helping reduce wear and maintenance interruptions.</p>
-        <p class="ind-row__tags">Kilns · Mills · Material handling</p>
-        <p class="ind-row__label">Technology partner</p>
-        <div class="ind-row__partners">
-          <a class="ind-partner" href="https://www.woerner.de" target="_blank" rel="noopener"><span class="ind-partner__logo">WOERNER</span><span class="ind-partner__visit">Visit <u>woerner.de</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="ind-row" id="material-handling" data-reveal>
-      <div class="ind-row__media"><img src="/assets/images/industry-material-handling.jpg" alt="Two engineers walking through a warehouse with a tablet" loading="lazy"></div>
-      <div class="ind-row__body">
-        <h2 class="ind-row__title">Material handling</h2>
-        <p class="ind-row__tagline">Precision starts with consistent lubrication.</p>
-        <p class="ind-row__desc">Single-line and oil-air lubrication solutions for machine components, including high-speed spindle bearings.</p>
-        <p class="ind-row__tags">CNC machines · Guides · Cutting tools</p>
-        <p class="ind-row__label">Technology partner</p>
-        <div class="ind-row__partners">
-          <a class="ind-partner" href="https://intza.com" target="_blank" rel="noopener"><span class="ind-partner__logo">INTZA</span><span class="ind-partner__visit">Visit <u>intza.com</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-          <a class="ind-partner" href="https://www.woerner.de" target="_blank" rel="noopener"><span class="ind-partner__logo">WOERNER</span><span class="ind-partner__visit">Visit <u>woerner.de</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="ind-row" id="paper" data-reveal>
-      <div class="ind-row__media"><img src="/assets/images/industry-paper.jpg" alt="Large paper roll on a paper machine with steam rising" loading="lazy"></div>
-      <div class="ind-row__body">
-        <h2 class="ind-row__title">Paper machines</h2>
-        <p class="ind-row__tagline">Support the entire production journey.</p>
-        <p class="ind-row__desc">Oil circulation and distribution systems support paper-machine sections and gearboxes, with lubrication needs extending from pulp preparation to finishing.</p>
-        <p class="ind-row__tags">Wet sections · Dryers · Gearboxes</p>
-        <p class="ind-row__label">Technology partner</p>
-        <div class="ind-row__partners">
-          <a class="ind-partner" href="https://www.woerner.de" target="_blank" rel="noopener"><span class="ind-partner__logo">WOERNER</span><span class="ind-partner__visit">Visit <u>woerner.de</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="ind-row" id="mining" data-reveal>
-      <div class="ind-row__media"><img src="/assets/images/industry-mining.jpg" alt="Excavator loading a haul truck at a mining site" loading="lazy"></div>
-      <div class="ind-row__body">
-        <h2 class="ind-row__title">Mining</h2>
-        <p class="ind-row__tagline">Lubrication for hard-working equipment.</p>
-        <p class="ind-row__desc">Explore centralized lubrication for mining applications, with system selection guided by equipment loads, operating conditions and access for maintenance.</p>
-        <p class="ind-row__tags">Heavy equipment · Bearings · Conveyors</p>
-        <p class="ind-row__label">Technology partner</p>
-        <div class="ind-row__partners">
-          <a class="ind-partner" href="https://intza.com" target="_blank" rel="noopener"><span class="ind-partner__logo">INTZA</span><span class="ind-partner__visit">Visit <u>intza.com</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="ind-row" id="wind" data-reveal>
-      <div class="ind-row__media"><img src="/assets/images/industry-wind.jpg" alt="Wind turbines under a cloudy sky" loading="lazy"></div>
-      <div class="ind-row__body">
-        <h2 class="ind-row__title">Wind – Power &amp; Railway</h2>
-        <p class="ind-row__tagline">Reliable movement. Sustained generation.</p>
-        <p class="ind-row__desc">Explore lubrication for energy and environmental applications, including wind turbines, where dependable operation and maintenance access are essential.</p>
-        <p class="ind-row__tags">Wind energy · Power generation · Rotating equipment</p>
-        <p class="ind-row__label">Technology partner</p>
-        <div class="ind-row__partners">
-          <a class="ind-partner" href="https://www.woerner.de" target="_blank" rel="noopener"><span class="ind-partner__logo">WOERNER</span><span class="ind-partner__visit">Visit <u>woerner.de</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="ind-row" id="hydraulic-presses" data-reveal>
-      <div class="ind-row__media"><img src="/assets/images/industry-hydraulic-presses.jpg" alt="Row of blue hydraulic press units on a factory floor" loading="lazy"></div>
-      <div class="ind-row__body">
-        <h2 class="ind-row__title">Hydraulic presses</h2>
-        <p class="ind-row__tagline">Different applications. The same attention to detail.</p>
-        <p class="ind-row__desc">Lubrication solutions for hydraulic presses, helping reduce friction and wear for smooth, reliable operation.</p>
-        <p class="ind-row__tags">Metal forming · Stamping · Deep drawing · Forging</p>
-        <p class="ind-row__label">Technology partner</p>
-        <div class="ind-row__partners">
-          <a class="ind-partner" href="https://intza.com" target="_blank" rel="noopener"><span class="ind-partner__logo">INTZA</span><span class="ind-partner__visit">Visit <u>intza.com</u> <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></span></a>
-        </div>
-      </div>
-    </article>
-
-  </div>
+    </div>
+  </section>
 </BaseLayout>

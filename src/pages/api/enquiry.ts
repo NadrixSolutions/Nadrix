@@ -1,6 +1,8 @@
 // POST /api/enquiry — sends the contact-page enquiry to the chosen team via Resend.
-// Runs as a Vercel serverless function; everything else on the site is static.
+// Runs in the Cloudflare Worker; everything else on the site is static. RESEND_API_KEY is a Worker
+// secret and the ENQUIRY_* values are Worker variables (Cloudflare dashboard → the Worker → Settings).
 import type { APIRoute } from 'astro';
+import { env as workerEnv } from 'cloudflare:workers';
 import { Resend } from 'resend';
 
 export const prerender = false;
@@ -20,7 +22,10 @@ const json = (status: number, body: Record<string, unknown>) =>
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-const env = (key: string): string | undefined => (import.meta.env[key] as string | undefined) ?? process.env[key];
+const env = (key: string): string | undefined => {
+  const value = (workerEnv as unknown as Record<string, unknown>)[key];
+  return typeof value === 'string' && value ? value : undefined;
+};
 
 export const POST: APIRoute = async ({ request }) => {
   let data: Record<string, unknown>;

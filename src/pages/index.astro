@@ -1,410 +1,232 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
----
-<BaseLayout title="Nadrix Solutions — Custom Lubrication Systems" description="Custom lubrication systems designed around your machinery. Global technology and local engineering support, from system selection to ongoing service." current="home">
+import { getEvents, formatDateRange, todayInIndia, type SiteEvent } from '../lib/content';
 
-  <!-- Hero -->
-  <section class="hero">
-    <img class="hero__bg" src="/assets/images/hero-bg.png" alt="" aria-hidden="true">
-    <div class="container hero__content">
-      <div class="hero__text">
-        <h1 class="hero__title">Your machinery.<br>Our engineering.<br>The right lubrication.</h1>
-        <p class="hero__lead">Custom lubrication systems designed around your machinery.<span class="hero__lead-more"> Global technology and local engineering support, from system selection to ongoing service.</span></p>
+const today = todayInIndia();
+const banners = (await getEvents()).filter((e) => e.banner && e.endDate >= today).reverse(); // soonest first
+const bannerNote = (e: SiteEvent) =>
+  [e.name, formatDateRange(e.startDate, e.endDate), e.venue, e.stall && `Stall ${e.stall}`].filter(Boolean).join(' · ');
+---
+<BaseLayout title="Nadrix Solutions — Custom Lubrication Systems" description="Custom lubrication systems designed around your machinery. Global technology and local engineering support, from system selection to ongoing service." page="home" current="home">
+  <!-- Hero: plant footage and headline -->
+  <section class="hero" id="hero" data-nav="dark" aria-labelledby="hero-title">
+    <div class="hero__media" aria-hidden="true">
+      <video class="hero__video" muted loop playsinline preload="auto" poster="/assets/img/hero-plant-poster.jpg">
+        <source src="/assets/video/hero-plant.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="container hero__inner">
+      <h1 class="hero__title" id="hero-title"><span>Your machinery.</span> <span>Our engineering.</span> <span>The right lubrication.</span></h1>
+      <div class="hero__row">
+        <p class="hero__lead">Custom lubrication systems designed around your machinery. Global technology and local engineering support, from system selection to ongoing service.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/systems">Explore our systems</a>
+          <a class="btn btn--ghost" href="/contact">Talk to an engineer <img src="/assets/icons/arrow-up-right-white.svg" alt=""></a>
+        </div>
       </div>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="/systems">Explore Our Systems</a>
-        <a class="btn btn--outline" href="#" download>
-          Download Company Profile
-          <img src="/assets/icons/arrow-right-up.svg" alt="" width="20" height="20">
+    </div>
+    <button class="hero__toggle" type="button" aria-pressed="false" aria-label="Pause background video"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M7 5.5v9l8-4.5-8-4.5Z" fill="currentColor"/></svg></button>
+  </section>
+
+  <!-- Partners: on the banner at first, the strip comes down into this section as you scroll -->
+  <section class="partners" id="partners" aria-labelledby="partners-title">
+    <div class="partners__bg" aria-hidden="true"><img src="/assets/img/partners-bg.jpg" alt="" loading="lazy"></div>
+    <div class="container">
+      <h2 class="display partners__title" id="partners-title">Companies &amp; brands we <br>have partnered with</h2>
+      <div class="pp" id="pp">
+        <ul class="pp__card" aria-label="Technology partners">
+        <li class="pp__item"><a class="pp__link" href="https://www.woerner.de/en/" target="_blank" rel="noopener" data-cursor="visit">
+          <span class="pp__logo pp__logo--woerner"><img class="pp__on-light" src="/assets/img/logo-p-woerner.png" alt="Woerner" width="391" height="92"><img class="pp__on-dark" src="/assets/img/logo-p-woerner-light.png" alt="" width="391" height="92"></span>
+          <span class="pp__more"><span class="pp__desc">Over 100 years of expertise in lubrication technology. Systems designed to minimise friction and wear in industrial machinery.</span><span class="pp__visit">Visit site <img src="/assets/icons/arrow-up-right-muted.svg" alt="" width="20" height="20"></span></span><span class="visually-hidden"> of Woerner (opens in a new tab)</span>
+        </a></li>
+        <li class="pp__item"><a class="pp__link" href="https://www.winsocon.com/" target="_blank" rel="noopener" data-cursor="visit">
+          <span class="pp__logo pp__logo--winsocon"><img class="pp__on-light" src="/assets/img/logo-p-winsocon.png" alt="WinSoCon" width="335" height="86"><img class="pp__on-dark" src="/assets/img/logo-p-winsocon-light.png" alt="" width="335" height="86"></span>
+          <span class="pp__more"><span class="pp__desc">Customised lubrication and monitoring solutions for wind turbines. Precise grease delivery and refilling systems that simplify servicing.</span><span class="pp__visit">Visit site <img src="/assets/icons/arrow-up-right-muted.svg" alt="" width="20" height="20"></span></span><span class="visually-hidden"> of WinSoCon (opens in a new tab)</span>
+        </a></li>
+        <li class="pp__item"><a class="pp__link" href="https://mql.it/en/" target="_blank" rel="noopener" data-cursor="visit">
+          <span class="pp__logo pp__logo--schmier"><img class="pp__on-light" src="/assets/img/logo-p-schmier.png" alt="Schmieranlagen" width="394" height="108"><img class="pp__on-dark" src="/assets/img/logo-p-schmier-light.png" alt="" width="394" height="108"></span>
+          <span class="pp__more"><span class="pp__desc">Over 30 years of expertise in oil-air lubrication technology. Compact, monitored systems for high-speed spindle bearings.</span><span class="pp__visit">Visit site <img src="/assets/icons/arrow-up-right-muted.svg" alt="" width="20" height="20"></span></span><span class="visually-hidden"> of Schmieranlagen (opens in a new tab)</span>
+        </a></li>
+        <li class="pp__item"><a class="pp__link" href="https://www.intza.com/Lubrication-systems-for-multiple-sectors-and-industrial-applications-Intza-Lubrication-Systems" target="_blank" rel="noopener" data-cursor="visit">
+          <span class="pp__logo pp__logo--intza"><img class="pp__on-light" src="/assets/img/logo-p-intza.png" alt="Intza" width="201" height="49"><img class="pp__on-dark" src="/assets/img/logo-p-intza-light.png" alt="" width="201" height="49"></span>
+          <span class="pp__more"><span class="pp__desc">Over 40 years of designing and manufacturing lubrication equipment. Quality solutions that support machine performance.</span><span class="pp__visit">Visit site <img src="/assets/icons/arrow-up-right-muted.svg" alt="" width="20" height="20"></span></span><span class="visually-hidden"> of Intza (opens in a new tab)</span>
+        </a></li>
+        <li class="pp__item"><a class="pp__link" href="https://sachsenroeder.com/en/" target="_blank" rel="noopener" data-cursor="visit">
+          <span class="pp__logo pp__logo--sachsen"><img class="pp__on-light" src="/assets/img/logo-p-sachsen.png" alt="Sachsenröder" width="383" height="283"><img class="pp__on-dark" src="/assets/img/logo-p-sachsen-light.png" alt="" width="383" height="283"></span>
+          <span class="pp__more"><span class="pp__desc">Specialist GESADUR rollers for cable and wire rope manufacturing. Durable materials built for thermal stability and mechanical demands.</span><span class="pp__visit">Visit site <img src="/assets/icons/arrow-up-right-muted.svg" alt="" width="20" height="20"></span></span><span class="visually-hidden"> of Sachsenröder (opens in a new tab)</span>
+        </a></li>
+        <li class="pp__item"><a class="pp__link" href="https://www.als-info.com/en-gb" target="_blank" rel="noopener" data-cursor="visit">
+          <span class="pp__logo pp__logo--als"><img class="pp__on-light" src="/assets/img/logo-p-als.png" alt="ALS" width="362" height="139"><img class="pp__on-dark" src="/assets/img/logo-p-als-light.png" alt="" width="362" height="139"></span>
+          <span class="pp__more"><span class="pp__desc">Automatic lubricators for bearings, chains and gears. Controlled delivery, even at difficult-to-access lubrication points.</span><span class="pp__visit">Visit site <img src="/assets/icons/arrow-up-right-muted.svg" alt="" width="20" height="20"></span></span><span class="visually-hidden"> of ALS (opens in a new tab)</span>
+        </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About: as in the Figma "01 Home" frame -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about__intro">
+        <h2 class="display about__title" id="about-title" data-split>About Nadrix</h2>
+        <p class="about__lead" data-reveal>Nadrix Solutions brings together international lubrication technology and local application expertise. <br>We design and supply customised systems, components and fluid connections, with support from planning and installation through commissioning and maintenance.</p>
+      </div>
+      <dl class="stats" data-reveal-group>
+        <div class="stats__item" data-reveal><dt>Customers</dt><dd>200+</dd></div>
+        <div class="stats__item" data-reveal><dt>Business partners</dt><dd>6</dd></div>
+        <div class="stats__item" data-reveal><dt>Lubrication solutions</dt><dd>12+</dd></div>
+        <div class="stats__item" data-reveal><dt>Years of experience</dt><dd>19</dd></div>
+      </dl>
+    </div>
+
+    <!-- Upcoming events with a home-page banner (Sanity). public/js/home.js drops any whose end date
+         has passed since the last build, and removes the carousel when none are left. -->
+    {banners.length > 0 && (
+      <div class="banner" data-carousel aria-roledescription="carousel" aria-label="Upcoming events">
+        <div class="banner__track">
+          {banners.map((e, i) => (
+            <div class="banner__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${banners.length}`} data-hide-after={e.endDate} data-note={bannerNote(e)}><img src={e.banner!.url(1440)} alt={e.banner!.alt || bannerNote(e)} width="1440" height="450" loading="lazy"></div>
+          ))}
+        </div>
+        <button class="banner__arrow banner__arrow--prev" type="button" aria-label="Previous event" data-prev hidden={banners.length < 2}><img src="/assets/icons/chevron-left.svg" alt=""></button>
+        <button class="banner__arrow banner__arrow--next" type="button" aria-label="Next event" data-next hidden={banners.length < 2}><img src="/assets/icons/chevron-right.svg" alt=""></button>
+      </div>
+    )}
+    {banners.length > 0 && <p class="banner__note container" aria-hidden="true"></p>}
+  </section>
+
+  <!-- Systems: photo cards, body text on hover -->
+  <section class="systems" id="systems" aria-labelledby="systems-title">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <h2 class="display" id="systems-title" data-split>The right system.<br>For every moving part.</h2>
+        <p class="lead" data-reveal>From individual lubrication points to complete installations, we select and engineer solutions around your equipment, lubricant requirements and operating conditions.</p>
+      </div>
+      <div class="sys-grid" data-reveal-group>
+        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+          <img class="sys-tile__img" src="/assets/img/system-centralized.jpg" alt="" style="object-position:58% 50%" loading="lazy">
+          <span class="sys-tile__body"><span class="sys-tile__title">Centralized Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Deliver the right amount of lubricant to multiple points from one central source, reducing manual maintenance and keeping machinery running smoothly.</span></span></span>
+        </a>
+        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+          <img class="sys-tile__img" src="/assets/img/system-oil-air.jpg" alt="" style="object-position:50% 40%" loading="lazy">
+          <span class="sys-tile__body"><span class="sys-tile__title">Oil-Air Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Deliver precisely metered oil through a controlled air stream, supporting reliable lubrication for high-speed bearings &amp; spindles with minimal lubricant consumption.</span></span></span>
+        </a>
+        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+          <img class="sys-tile__img" src="/assets/img/system-single-line.jpg" alt="" style="object-position:62% 58%" loading="lazy">
+          <span class="sys-tile__body"><span class="sys-tile__title">Single Line Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Supply measured lubricant to multiple points through a single main line, offering a compact, adaptable solution for everyday machine lubrication.</span></span></span>
+        </a>
+        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+          <img class="sys-tile__img" src="/assets/img/system-grease.jpg" alt="" style="object-position:40% 46%" loading="lazy">
+          <span class="sys-tile__body"><span class="sys-tile__title">Grease Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Deliver grease directly to critical components at controlled intervals, helping reduce friction, wear and maintenance demands in heavy-duty machinery.</span></span></span>
+        </a>
+        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+          <img class="sys-tile__img" src="/assets/img/system-oil-circulating.jpg" alt="" style="object-position:50% 60%" loading="lazy">
+          <span class="sys-tile__body"><span class="sys-tile__title">Oil Circulating System</span><span class="sys-tile__more"><span class="sys-tile__desc">Continuously circulate, filter and cool lubricating oil to protect bearings and gears, remove heat and support reliable operation under demanding conditions.</span></span></span>
+        </a>
+        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+          <img class="sys-tile__img" src="/assets/img/system-progressive.jpg" alt="" style="object-position:50% 50%" loading="lazy">
+          <span class="sys-tile__body"><span class="sys-tile__title">Progressive Distributor Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Distribute measured lubricant in a defined sequence, ensuring each connected point receives its share for consistent, controlled machine lubrication.</span></span></span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section class="about" id="about">
-    <div class="container about__inner">
-      <div class="about__intro">
-        <h2 class="heading heading--36">About Nadrix</h2>
-        <p class="about__copy">
-          Nadrix Solutions brings together international lubrication technology and local application expertise.<br>
-          We design and supply customised systems, components and fluid connections, with support from planning and installation through commissioning and maintenance.
-        </p>
+  <!-- Engineering: autoplaying stage, one step at a time -->
+  <section class="wwd" id="expertise" aria-labelledby="expertise-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="display" id="expertise-title" data-split>Engineering and Custom Solutions</h2>
+        <p class="lead" data-reveal>One partner through every stage, with continuity from planning to commissioning and service.</p>
       </div>
-      <ul class="stats">
-        <li class="stats__item"><span class="stats__value">200+</span><span class="stats__label">Customers</span></li>
-        <li class="stats__item"><span class="stats__value">6</span><span class="stats__label">Business partners</span></li>
-        <li class="stats__item"><span class="stats__value">12+</span><span class="stats__label">Lubrication solutions</span></li>
-        <li class="stats__item"><span class="stats__value">19</span><span class="stats__label">Years of experience</span></li>
-      </ul>
-    </div>
-    <div class="banner" data-carousel role="region" aria-roledescription="carousel" aria-label="Upcoming events">
-      <div class="banner__track">
-        <div class="banner__slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
-          <picture>
-            <source media="(max-width: 767px)" srcset="/assets/images/about-banner-mobile.png">
-            <source media="(max-width: 1023px)" srcset="/assets/images/about-banner-tablet.png">
-            <img src="/assets/images/about-banner.png" alt="Meet us at Windergy India 2026 — Lubrication engineered for wind power. Stall H2-A108, 7–9 Oct 2026, Chennai Trade Centre, Chennai, India.">
-          </picture>
+      <div class="wwd__stage" id="wwd" data-reveal>
+        <div class="wwd__visual">
+        <div class="wwd__media" aria-hidden="true">
+          <img class="is-on" src="/assets/img/cta-systems.jpg" alt="" style="object-position:62% 50%">
+          <img src="/assets/img/wwd-design.jpg" alt="" loading="lazy" style="object-position:50% 40%">
+          <img src="/assets/img/wwd-install.jpg" alt="" loading="lazy" style="object-position:40% 45%">
+          <img src="/assets/img/about-team-main.jpg" alt="" loading="lazy" style="object-position:50% 40%">
         </div>
-        <div class="banner__slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
-          <picture>
-            <source media="(max-width: 767px)" srcset="/assets/images/innorail-banner-mobile.webp">
-            <source media="(max-width: 1023px)" srcset="/assets/images/innorail-banner-tablet.webp">
-            <img src="/assets/images/innorail-banner.webp" alt="Meet us at Inno Rail 2026 — Lubrication engineered for railways. Stall 201, 26–28 Nov 2026, RDSO Stadium Ground, Lucknow, India.">
-          </picture>
+        <div class="wwd__top">
+          <p class="wwd__title" aria-hidden="true"><span>Understand the application</span></p>
+          <p class="wwd__count" aria-hidden="true"><span class="wwd__now">01</span><span class="wwd__of">/04</span></p>
         </div>
-      </div>
-      <button class="banner__arrow banner__prev" type="button" aria-label="Previous banner" data-carousel-prev>
-        <img src="/assets/icons/arrow-right-s.svg" alt="" width="48" height="48">
-      </button>
-      <button class="banner__arrow banner__next" type="button" aria-label="Next banner" data-carousel-next>
-        <img src="/assets/icons/arrow-right-s.svg" alt="" width="48" height="48">
-      </button>
-    </div>
-  </section>
-
-  <!-- Partners -->
-  <section class="partners">
-    <div class="partners__bg" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 1023px)" srcset="/assets/images/partners-bg-tablet.png">
-        <img src="/assets/images/partners-bg.png" alt="">
-      </picture>
-    </div>
-    <div class="container partners__inner">
-      <h2 class="heading heading--48 partners__title">Companies &amp; brands &nbsp;we<br>have partnered with</h2>
-      <div class="partners__panel">
-
-        <article class="partner">
-          <div class="partner__body">
-            <div class="partner__logo partner__logo--woerner">
-              <span class="partner__crop partner__crop--woerner-mark"><img src="/assets/images/partner-1-mark.png" alt=""></span>
-              <img class="partner__fill partner__fill--woerner-word" src="/assets/images/partner-1-word.png" alt="Woerner">
-            </div>
-            <p class="partner__desc">Over 100 years of expertise in lubrication technology. Systems designed to minimise friction and wear in industrial machinery.</p>
-          </div>
-          <a class="partner__link" href="https://www.woerner.de/en/" target="_blank" rel="noopener" aria-label="Visit Woerner website (opens in a new tab)">Visit site <img src="/assets/icons/arrow-right-up-muted.svg" alt="" width="20" height="20"></a>
-        </article>
-
-        <span class="partner__divider" aria-hidden="true"></span>
-
-        <article class="partner">
-          <div class="partner__body">
-            <div class="partner__logo partner__logo--winsocon">
-              <span class="partner__crop partner__crop--winsocon-mark"><img src="/assets/images/partner-2-mark.png" alt=""></span>
-              <img class="partner__fill partner__fill--winsocon-word" src="/assets/images/partner-2-word.png" alt="WinSoCon">
-            </div>
-            <p class="partner__desc">Customised lubrication and monitoring solutions for wind turbines. Precise grease delivery and refilling systems that simplify servicing.</p>
-          </div>
-          <a class="partner__link" href="https://www.winsocon.com/" target="_blank" rel="noopener" aria-label="Visit WinSoCon website (opens in a new tab)">Visit site <img src="/assets/icons/arrow-right-up-muted.svg" alt="" width="20" height="20"></a>
-        </article>
-
-        <span class="partner__divider" aria-hidden="true"></span>
-
-        <article class="partner">
-          <div class="partner__body">
-            <div class="partner__logo partner__logo--schmieranlagen">
-              <img src="/assets/images/partner-3.png" alt="Schmieranlagen">
-            </div>
-            <p class="partner__desc">Over 30 years of expertise in oil-air lubrication technology.<br>Compact, monitored systems for high-speed spindle bearings.</p>
-          </div>
-          <a class="partner__link" href="https://mql.it/en/" target="_blank" rel="noopener" aria-label="Visit Schmieranlagen website (opens in a new tab)">Visit site <img src="/assets/icons/arrow-right-up-muted.svg" alt="" width="20" height="20"></a>
-        </article>
-
-        <span class="partner__divider" aria-hidden="true"></span>
-
-        <article class="partner">
-          <div class="partner__body">
-            <div class="partner__logo partner__logo--intza">
-              <img src="/assets/images/partner-4.png" alt="Intza Lubrication Systems">
-            </div>
-            <p class="partner__desc">Over 40 years of designing and manufacturing lubrication equipment. Quality solutions that support machine performance</p>
-          </div>
-          <a class="partner__link" href="https://www.intza.com/Lubrication-systems-for-multiple-sectors-and-industrial-applications-Intza-Lubrication-Systems" target="_blank" rel="noopener" aria-label="Visit Intza website (opens in a new tab)">Visit site <img src="/assets/icons/arrow-right-up-muted.svg" alt="" width="20" height="20"></a>
-        </article>
-
-        <span class="partner__divider" aria-hidden="true"></span>
-
-        <article class="partner">
-          <div class="partner__body">
-            <div class="partner__logo partner__logo--sachsenroeder">
-              <img src="/assets/images/partner-5.png" alt="Sachsenröder">
-            </div>
-            <p class="partner__desc">Specialist GESADUR rollers for cable and wire rope manufacturing.<br>Durable materials built for thermal stability and mechanical demands.</p>
-          </div>
-          <a class="partner__link" href="https://sachsenroeder.com/en/" target="_blank" rel="noopener" aria-label="Visit Sachsenröder website (opens in a new tab)">Visit site <img src="/assets/icons/arrow-right-up-muted.svg" alt="" width="20" height="20"></a>
-        </article>
-
-        <span class="partner__divider" aria-hidden="true"></span>
-
-        <article class="partner">
-          <div class="partner__body">
-            <div class="partner__logo partner__logo--als">
-              <img src="/assets/images/partner-6.png" alt="ALS Automatic Lubrication Systems">
-            </div>
-            <p class="partner__desc">Automatic lubricators for bearings, chains and gears Controlled delivery, even at difficult-to-access lubrication points.</p>
-          </div>
-          <a class="partner__link" href="https://www.als-info.com/en-gb" target="_blank" rel="noopener" aria-label="Visit ALS website (opens in a new tab)">Visit site <img src="/assets/icons/arrow-right-up-muted.svg" alt="" width="20" height="20"></a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Systems -->
-  <section class="systems" id="systems">
-    <div class="container systems__inner">
-      <div class="systems__header">
-        <h2 class="heading heading--48 heading--navy">The right system.<br>For every moving part.</h2>
-        <p class="systems__intro">From individual lubrication points to complete installations,<br>
-          we select and engineer solutions around your equipment,<br>
-          lubricant requirements and operating conditions.</p>
-      </div>
-      <div class="systems__grid">
-
-        <article class="system-card">
-          <div class="system-card__media">
-            <img class="system-card__img system-card__img--centralized" src="/assets/images/system-centralized.png" alt="">
-            <span class="system-card__shade"></span>
-          </div>
-          <img class="system-card__icon system-card__icon--centralized" src="/assets/icons/system-centralized.svg" alt="" width="40.8178" height="40.8178">
-          <div class="system-card__text">
-            <h3 class="system-card__title">Centralized<br>Lubrication Systems</h3>
-            <p class="system-card__desc">Deliver the right amount of lubricant to multiple points from one central source, reducing manual maintenance and keeping machinery running smoothly.</p>
-          </div>
-          <img class="system-card__separator" src="/assets/icons/system-separator.svg" alt="" width="24" height="24">
-        </article>
-
-        <article class="system-card">
-          <div class="system-card__media">
-            <img class="system-card__img system-card__img--cover" src="/assets/images/system-oil-air.webp" alt="">
-            <span class="system-card__shade system-card__shade--deep"></span>
-          </div>
-          <img class="system-card__icon system-card__icon--oil-air" src="/assets/icons/system-oil-air.svg" alt="" width="45.0001" height="54.3198">
-          <div class="system-card__text">
-            <h3 class="system-card__title system-card__title--tight">Oil-Air<br>Lubrication Systems</h3>
-            <p class="system-card__desc">Deliver precisely metered oil through a controlled air stream, supporting reliable lubrication for high-speed bearings &amp; spindles with minimal lubricant consumption.</p>
-          </div>
-        </article>
-
-        <article class="system-card">
-          <div class="system-card__media system-card__media--flip">
-            <img class="system-card__img system-card__img--single-line" src="/assets/images/system-single-line.png" alt="">
-            <span class="system-card__shade"></span>
-          </div>
-          <img class="system-card__icon system-card__icon--single-line" src="/assets/icons/system-single-line.svg" alt="" width="45" height="45">
-          <div class="system-card__text">
-            <h3 class="system-card__title system-card__title--tight">Single Line<br>Lubrication Systems</h3>
-            <p class="system-card__desc">Supply measured lubricant to multiple points through a single main line, offering a compact, adaptable solution for everyday machine lubrication.</p>
-          </div>
-        </article>
-
-        <article class="system-card">
-          <div class="system-card__media system-card__media--flip">
-            <img class="system-card__img system-card__img--grease" src="/assets/images/system-grease.png" alt="">
-            <span class="system-card__shade"></span>
-          </div>
-          <img class="system-card__icon system-card__icon--grease" src="/assets/icons/system-grease.svg" alt="" width="50" height="50">
-          <div class="system-card__text">
-            <h3 class="system-card__title">Grease<br>Lubrication Systems</h3>
-            <p class="system-card__desc">Deliver grease directly to critical components at controlled intervals, helping reduce friction, wear and maintenance demands in heavy-duty machinery.</p>
-          </div>
-        </article>
-
-        <article class="system-card">
-          <div class="system-card__media system-card__media--flip">
-            <img class="system-card__img system-card__img--progressive" src="/assets/images/system-progressive.png" alt="">
-            <span class="system-card__shade"></span>
-          </div>
-          <img class="system-card__icon system-card__icon--progressive" src="/assets/icons/system-progressive.svg" alt="" width="47.6517" height="45">
-          <div class="system-card__text">
-            <h3 class="system-card__title">Progressive<br>Distributor Systems</h3>
-            <p class="system-card__desc">Distribute measured lubricant in a defined sequence, ensuring each connected point receives its share for consistent, controlled machine lubrication.</p>
-          </div>
-        </article>
-
-        <article class="system-card">
-          <div class="system-card__media">
-            <img class="system-card__img system-card__img--cover" src="/assets/images/system-oil-circulating.webp" alt="">
-            <span class="system-card__shade"></span>
-          </div>
-          <img class="system-card__icon system-card__icon--oil-circulating" src="/assets/icons/system-oil-circulating.svg" alt="" width="50" height="50">
-          <div class="system-card__text">
-            <h3 class="system-card__title system-card__title--tight">Oil Circulating<br>System</h3>
-            <p class="system-card__desc">Continuously circulate, filter and cool lubricating oil to protect bearings and gears, remove heat and support reliable operation under demanding conditions.</p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Engineering & custom solutions -->
-  <section class="expertise" id="expertise">
-    <div class="container expertise__inner">
-      <h2 class="heading heading--48 heading--ink expertise__title">Engineering and Custom Solutions</h2>
-      <ol class="steps">
-        <li class="step">
-          <div class="step__media">
-            <div class="step__frame step__frame--plan">
-              <img src="/assets/images/step-plan.png" alt="Engineer reviewing a lubrication system layout on screen">
-            </div>
-          </div>
-          <div class="step__body">
-            <span class="step__label">01 PLAN</span>
-            <p class="step__desc">Every lubrication solution starts with understanding your equipment. We review the lubrication points, operating conditions and maintenance requirements to identify what your machinery needs. This helps us define a clear approach to system selection, layout and lubricant delivery.</p>
-          </div>
-          <h3 class="step__title">Understand the application</h3>
-        </li>
-        <li class="step">
-          <div class="step__media">
-            <div class="step__frame step__frame--design">
-              <img src="/assets/images/step-design.png" alt="Engineers inspecting machinery on site">
-            </div>
-          </div>
-          <div class="step__body">
-            <span class="step__label">02 DESIGN</span>
-            <p class="step__desc">We turn your requirements into a complete lubrication system. Our team develops the layout and selects pumps, distributors, controls and monitoring components suited to your application. Each design considers how the system will integrate with your machinery and how your team will access it for maintenance.</p>
-          </div>
-          <h3 class="step__title">Engineer the solution</h3>
-        </li>
-        <li class="step">
-          <div class="step__media">
-            <div class="step__frame step__frame--install">
-              <img src="/assets/images/step-install.png" alt="Technician installing a lubrication pump">
-            </div>
-          </div>
-          <div class="step__body">
-            <span class="step__label">03 INSTALL</span>
-            <p class="step__desc">We help put your system into service with installation guidance, commissioning support and post-commissioning test-run assistance. Our team also provides customer training so your operators and maintenance personnel understand the system, its components and the checks needed during everyday operation.</p>
-          </div>
-          <h3 class="step__title step__title--plain">Bring it into operation</h3>
-        </li>
-        <li class="step">
-          <div class="step__media">
-            <div class="step__frame step__frame--maintain">
-              <img src="/assets/images/step-maintain.png" alt="Technician measuring lubrication components">
-            </div>
-          </div>
-          <div class="step__body">
-            <span class="step__label">04 MAINTAIN</span>
-            <p class="step__desc">Our support continues after installation. Through annual maintenance contracts and individual service visits, we help you care for your lubrication system throughout operation. When your equipment or requirements change, we also support the replacement of existing systems with solutions suited to your needs.</p>
-          </div>
-          <h3 class="step__title">Keep performance moving</h3>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Industries -->
-  <section class="industries" id="industries">
-    <div class="container industries__inner">
-      <h2 class="heading heading--48 industries__title">Lubrication solutions<br>built around your industry.</h2>
-      <div class="industries__body">
-        <div class="industries__tabs" role="tablist" aria-label="Industries" aria-orientation="vertical">
-          <!-- data-title / data-desc / data-image fill the panel when a tab is selected -->
-          <button class="industries__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="industry-panel"
-            data-title="Cement industry"
-            data-desc="Lubrication solutions for bearings, gears and conveyors, selected around the operating demands of cement production."
-            data-image="/assets/images/industry-cement.jpg">Cement<span class="industries__tab-suffix"> industry</span></button>
-          <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-            data-title="Automotive industry"
-            data-desc="Customised lubrication systems for manufacturing equipment and moving components across automotive production."
-            data-image="/assets/images/industry-automotive.jpg">Automotive<span class="industries__tab-suffix"> industry</span></button>
-          <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-            data-title="Steel Mills"
-            data-desc="Distribution systems for rolling mills and steel plant machinery, including combined dual-line and progressive configurations."
-            data-image="/assets/images/industry-steel.jpg">Steel mills</button>
-          <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-            data-title="Paper Mills"
-            data-desc="Oil and grease lubrication systems tailored to paper-machine components and continuous production requirements."
-            data-image="/assets/images/industry-paper.jpg">Paper machines</button>
-          <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-            data-title="Wind – Power &amp; Railways"
-            data-desc="Lubrication solutions for wind turbines and railway systems, helping reduce friction, minimise wear and support reliable operation."
-            data-image="/assets/images/industry-wind-railways.jpg">Wind – Power &amp; Railways</button>
-          <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-            data-title="Mining Industry"
-            data-desc="Specific lubrication for mining equipment, with systems selected around demanding operating conditions."
-            data-image="/assets/images/industry-mining.jpg">Mining Industry</button>
-          <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-            data-title="Material Handling"
-            data-desc="Single-line and oil-air lubrication solutions for machine components, including high-speed spindle bearings."
-            data-image="/assets/images/industry-material-handling.jpg">Material handling</button>
-          <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-            data-title="Hydraulic Presses"
-            data-desc="Lubrication solutions for hydraulic presses, helping reduce friction and wear for smooth, reliable operation."
-            data-image="/assets/images/industry-hydraulic-presses.jpg">Hydraulic presses</button>
         </div>
-        <div class="industries__panel" id="industry-panel" role="tabpanel">
-          <div class="industries__media">
-            <img class="industries__img" src="/assets/images/industry-cement.jpg" alt="">
-            <span class="industries__shade"></span>
-          </div>
-          <div class="industries__caption">
-            <h3 class="industries__name">Cement industry</h3>
-            <p class="industries__desc">Lubrication solutions for bearings, gears and conveyors, selected around the operating demands of cement production.</p>
-          </div>
-        </div>
+        <ol class="wwd__steps">
+          <li class="wwd__step is-active" data-title="Understand the application">
+            <button class="wwd__btn" type="button" aria-expanded="true" aria-controls="wwd-1">Plan</button>
+            <div class="wwd__more" id="wwd-1"><p class="wwd__desc"><span class="visually-hidden">Understand the application. </span>Every lubrication solution starts with understanding your equipment. We review the lubrication points, operating conditions and maintenance requirements to identify what your machinery needs. This helps us define a clear approach to system selection, layout and lubricant delivery.</p></div>
+            <span class="wwd__bar" aria-hidden="true"><i></i></span>
+          </li>
+          <li class="wwd__step" data-title="Engineer the solution">
+            <button class="wwd__btn" type="button" aria-expanded="false" aria-controls="wwd-2">Design</button>
+            <div class="wwd__more" id="wwd-2"><p class="wwd__desc"><span class="visually-hidden">Engineer the solution. </span>We turn your requirements into a complete lubrication system. Our team develops the layout and selects pumps, distributors, controls and monitoring components suited to your application. Each design considers how the system will integrate with your machinery and how your team will access it for maintenance.</p></div>
+            <span class="wwd__bar" aria-hidden="true"><i></i></span>
+          </li>
+          <li class="wwd__step" data-title="Bring it into operation">
+            <button class="wwd__btn" type="button" aria-expanded="false" aria-controls="wwd-3">Install</button>
+            <div class="wwd__more" id="wwd-3"><p class="wwd__desc"><span class="visually-hidden">Bring it into operation. </span>We help put your system into service with installation guidance, commissioning support and post-commissioning test-run assistance. Our team also provides customer training so your operators and maintenance personnel understand the system, its components and the checks needed during everyday operation.</p></div>
+            <span class="wwd__bar" aria-hidden="true"><i></i></span>
+          </li>
+          <li class="wwd__step" data-title="Keep performance moving">
+            <button class="wwd__btn" type="button" aria-expanded="false" aria-controls="wwd-4">Maintain</button>
+            <div class="wwd__more" id="wwd-4"><p class="wwd__desc"><span class="visually-hidden">Keep performance moving. </span>Our support continues after installation. Through annual maintenance contracts and individual service visits, we help you care for your lubrication system throughout operation. When your equipment or requirements change, we also support the replacement of existing systems with solutions suited to your needs.</p></div>
+            <span class="wwd__bar" aria-hidden="true"><i></i></span>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- Clients -->
-  <section class="clients">
-    <div class="container clients__inner">
-      <h2 class="heading heading--48 heading--ink clients__title">Our Clients</h2>
-      <ul class="clients__grid">
-        <li class="client"><img class="client__logo client__logo--fill" src="/assets/images/client-01.png" alt="UltraTech Cement"></li>
-        <li class="client"><span class="client__box"><img class="client__logo client__logo--cover" src="/assets/images/client-02.png" alt="JSW"></span></li>
-        <li class="client"><span class="client__box"><img class="client__logo client__logo--cover" src="/assets/images/client-03.png" alt="Jindal Steel"></span></li>
-        <li class="client"><span class="client__box"><img class="client__logo" style="--x:8.97%;--y:13.1%;--w:82.01%;--h:74.57%" src="/assets/images/client-04.png" alt="ACC"></span></li>
-        <li class="client"><span class="client__box"><img class="client__logo" style="--x:6.75%;--y:-8.63%;--w:86.99%;--h:117.2%" src="/assets/images/client-05.png" alt="Mahindra"></span></li>
-        <li class="client"><span class="client__box"><img class="client__logo" style="--x:0.2%;--y:22.33%;--w:99.71%;--h:55.89%" src="/assets/images/client-06-magna.png" alt="Magna"></span></li>
+  <!-- Industries: accordion list beside a photo -->
+  <section class="plat" id="industries" data-nav="dark" aria-labelledby="industries-title">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <h2 class="display plat__title" id="industries-title" data-split>Lubrication solutions<br>built around your industry.</h2>
+      </div>
+      <div class="plat__body">
+        <div class="plat__list-wrap" data-reveal>
+          <ul class="plat__list" id="plat-list"></ul>
+          <a class="btn btn--ghost plat__cta" href="/industries">Explore all industries <img src="/assets/icons/arrow-up-right-white.svg" alt=""></a>
+        </div>
+        <a class="plat__media" id="plat-media" href="/industries" data-cursor="view" data-reveal>
+          <img class="plat__img is-on" src="/assets/img/industry-cement.jpg" alt="">
+          <img class="plat__img" src="/assets/img/industry-cement.jpg" alt="">
+          <span class="plat__caption" aria-hidden="true">Lubrication solutions for bearings, gears and conveyors, selected around the operating demands of cement production.</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-        <li class="client"><span class="client__box"><img class="client__logo" style="--x:15.02%;--y:-0.46%;--w:74.32%;--h:100.46%" src="/assets/images/client-07.png" alt="Tata"></span></li>
-        <li class="client"><span class="client__box client__box--87"><img class="client__logo" style="--x:15.54%;--y:14.62%;--w:68.49%;--h:71.45%" src="/assets/images/client-08.png" alt="Shree Cement Limited"></span></li>
-        <li class="client"><span class="client__box"><img class="client__logo" style="--x:-0.06%;--y:34.35%;--w:99.71%;--h:32.07%" src="/assets/images/client-09.png" alt="West Coast Paper Mills Ltd."></span></li>
-        <li class="client"><span class="client__box client__box--87"><img class="client__logo" style="--x:-68.08%;--y:-80.88%;--w:176.71%;--h:261.99%" src="/assets/images/client-10-itc-century.jpg" alt="Century"></span></li>
-        <li class="client"><span class="client__box"><img class="client__logo client__logo--cover" src="/assets/images/client-11.png" alt="SAIL"></span></li>
-        <li class="client"><span class="client__box client__box--tilt"><img class="client__logo" style="--x:18.17%;--y:9.61%;--w:64.68%;--h:82.27%" src="/assets/images/client-12.png" alt="ISGEC"></span></li>
-
-        <li class="client"><span class="client__box client__box--97"><img class="client__logo client__logo--cover" src="/assets/images/client-13.jpg" alt="Hindalco"></span></li>
-        <li class="client"><span class="client__box client__box--wide"><img class="client__logo" style="--x:14.61%;--y:-0.19%;--w:70.32%;--h:96.31%" src="/assets/images/client-14.png" alt="Jaypee Group"></span></li>
-        <li class="client"><span class="client__box client__box--wide"><img class="client__logo" style="--x:9.37%;--y:13.32%;--w:78.11%;--h:72.58%" src="/assets/images/client-15.png" alt="TNPL"></span></li>
-        <li class="client"><span class="client__box client__box--wide client__box--97"><img class="client__logo client__logo--cover" src="/assets/images/client-16.jpg" alt="Larsen &amp; Toubro"></span></li>
-        <li class="client"><span class="client__box"><img class="client__logo" style="--x:0.18%;--y:15.68%;--w:99.82%;--h:68.55%" src="/assets/images/client-17.png" alt="MHPS"></span></li>
-        <li class="client"><span class="client__box client__box--wide"><img class="client__logo" style="--x:8.07%;--y:-0.21%;--w:83.29%;--h:73.74%" src="/assets/images/client-18.png" alt="Essar"></span></li>
-
-        <li class="client"><span class="client__box"><img class="client__logo client__logo--cover" src="/assets/images/client-19.jpg" alt="Chettinad Cement"></span></li>
-        <li class="client"><span class="client__box client__box--200"><img class="client__logo client__logo--cover" src="/assets/images/client-20.png" alt="KHD Humboldt Wedag"></span></li>
-        <li class="client"><span class="client__box"><img class="client__logo" style="--x:29.13%;--y:0%;--w:41.75%;--h:100%" src="/assets/images/client-21.png" alt="Client logo"></span></li>
-      </ul>
-      <hr class="clients__rule">
-      <div class="certs">
-        <h3 class="certs__title">Our Certifications</h3>
+  <!-- Clients: two rows that drift in opposite directions -->
+  <section class="clients" aria-labelledby="clients-title">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <h2 class="display" id="clients-title" data-split>Our Clients</h2>
+        <p class="lead" data-reveal>Plants across cement, steel, automotive, paper and power rely on Nadrix lubrication systems.</p>
+      </div>
+    </div>
+    <div class="marquee" id="clients-marquee" data-reveal></div>
+    <div class="container">
+      <div class="certs" data-reveal>
+        <p class="certs__title">Our certifications</p>
         <div class="certs__logos">
-          <img class="certs__iso" src="/assets/images/cert-1.png" alt="ISO 9001:2015 certified" width="78" height="78">
-          <span class="certs__nsf"><img src="/assets/images/cert-2.png" alt="NSF — ISO 21469 certified"></span>
+          <img class="certs__iso" src="/assets/img/cert-iso.jpg" alt="ISO 9001:2015 certified" loading="lazy">
+          <img class="certs__nsf" src="/assets/img/cert-nsf.jpg" alt="NSF, ISO 21469 certified" loading="lazy">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta">
-    <div class="cta__bg" aria-hidden="true">
-      <img src="/assets/images/cta-bg.png" alt="">
-    </div>
-    <div class="container cta__inner">
-      <h2 class="cta__title">Keep Your<br>Industry in Motion.</h2>
-      <p class="cta__lead">Whether you’re designing new equipment, upgrading an installation or replacing a system, bring your requirements to Nadrix.</p>
-      <a class="btn btn--outline btn--cta" href="#" download>
-        Download Company profile
-        <span class="btn__arrow-diag"><img src="/assets/icons/arrow-right-up.svg" alt="" width="20" height="20"></span>
-      </a>
+  <!-- Closing CTA: the footer panel overlaps its lower edge -->
+  <section class="cta" data-nav="dark" aria-labelledby="cta-title">
+    <div class="cta__bg" aria-hidden="true"><img src="/assets/img/cta-bg.jpg" alt="" loading="lazy"></div>
+    <div class="container">
+      <h2 class="cta__title" id="cta-title" data-split>Keep your industry in motion.</h2>
+      <p class="cta__lead" data-reveal>Whether you’re designing new equipment, upgrading an installation or replacing a system, bring your requirements to Nadrix.</p>
+      <div class="cta__actions" data-reveal>
+        <a class="btn btn--primary" href="/contact">Talk to an expert</a>
+        <a class="btn btn--ghost" href="/contact#enquiry">Request company profile <img src="/assets/icons/arrow-up-right-white.svg" alt=""></a>
+      </div>
     </div>
   </section>
-
 </BaseLayout>

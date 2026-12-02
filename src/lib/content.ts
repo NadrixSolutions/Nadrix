@@ -1,5 +1,5 @@
 // Blog posts and events for the website, read from Sanity at build time.
-// A Sanity webhook triggers a Vercel rebuild whenever content is published (see README).
+// A Sanity webhook triggers a Cloudflare rebuild (deploy hook) whenever content is published (see README).
 // Until PUBLIC_SANITY_PROJECT_ID is set, the site falls back to src/data/initial-content.json
 // so it keeps building and looking the same.
 import { createClient, type SanityClient } from '@sanity/client';
@@ -37,6 +37,8 @@ export interface SiteEvent {
   venue: string;
   stall?: string;
   image?: Img;
+  /** 1440 × 450 artwork for the home-page carousel */
+  banner?: Img;
   meetingEmail: string;
 }
 
@@ -63,7 +65,7 @@ export function sanityImage(source: SanityImage): Img | undefined {
   };
 }
 
-const localImage = (file: string, alt: string): Img => ({ alt, url: () => `/assets/images/${file}` });
+const localImage = (file: string, alt: string): Img => ({ alt, url: () => `/assets/img/${file}` });
 
 // ---------------------------------------------------------------------------
 
@@ -98,7 +100,7 @@ export function getPosts(): Promise<Post[]> {
   return postsCache;
 }
 
-type RawEvent = Omit<SiteEvent, 'image' | 'endDate'> & { endDate?: string; image: SanityImage };
+type RawEvent = Omit<SiteEvent, 'image' | 'banner' | 'endDate'> & { endDate?: string; image: SanityImage; banner: SanityImage };
 
 let eventsCache: Promise<SiteEvent[]> | undefined;
 
@@ -107,18 +109,24 @@ export function getEvents(): Promise<SiteEvent[]> {
   eventsCache ??= (async () => {
     let events: SiteEvent[];
     if (!sanity) {
-      events = initial.events.map((e) => ({
+      events = initial.events.map(({ alt, bannerAlt, ...e }) => ({
         ...e,
-        image: 'image' in e && e.image ? localImage(e.image, e.alt ?? '') : undefined,
+        image: 'image' in e && e.image ? localImage(e.image, alt ?? '') : undefined,
+        banner: e.banner ? localImage(e.banner, bannerAlt ?? '') : undefined,
       }));
     } else {
       const raw = await sanity.fetch<RawEvent[]>(
         `*[_type == "event" && defined(startDate) && !(_id in path("drafts.**"))] {
-          "id": _id, name, tagline, startDate, endDate, venue, stall, image,
+          "id": _id, name, tagline, startDate, endDate, venue, stall, image, banner,
           "meetingEmail": coalesce(meetingEmail, "sales@nadrixsolutions.com")
         }`,
       );
-      events = raw.map(({ image, ...e }) => ({ ...e, endDate: e.endDate || e.startDate, image: sanityImage(image) }));
+      events = raw.map(({ image, banner, ...e }) => ({
+        ...e,
+        endDate: e.endDate || e.startDate,
+        image: sanityImage(image),
+        banner: sanityImage(banner),
+      }));
     }
     return events.sort((a, b) => b.startDate.localeCompare(a.startDate));
   })();
@@ -146,6 +154,10 @@ export function formatDateRange(start: string, end: string): string {
 export function formatLongDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 }
+
+/** Today's date in India (YYYY-MM-DD), where the events are. Decides upcoming vs past at build time;
+ *  the page scripts re-check in the browser, so a stale build never shows a finished event. */
+export const todayInIndia = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 
 export const TOPIC_LABELS: Record<Topic, string> = { systems: 'Systems', industries: 'Industries', service: 'Service' };
 

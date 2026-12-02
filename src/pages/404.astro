@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found — Nadrix Solutions" description="The page you were looking for isn’t here." page="article" current="home">
+  <section class="container article__head" aria-labelledby="nf-title">
+    <h1 class="display article__title" id="nf-title" data-split>This page isn’t here.</h1>
+    <p class="article__lead" data-reveal>The address may have changed. Try one of these instead, or talk to our team.</p>
+    <div class="cta__actions nf-actions" data-reveal>
+      <a class="btn btn--primary" href="/">Go to the home page</a>
+      <a class="btn btn--outline" href="/systems">Our systems</a>
+      <a class="btn btn--outline" href="/contact">Contact us</a>
+    </div>
+  </section>
+</BaseLayout>
+<style is:global>
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; padding-bottom: 80px; }
+</style>

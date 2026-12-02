@@ -1,0 +1,16 @@
+// Cloudflare Worker for the Nadrix website. `npm run build` writes the static pages (dist/client)
+// and the /api/enquiry handler (dist/server); the Astro adapter fills in the entry point and
+// assets folder. `npm run deploy` (or Workers Builds on each push) publishes them.
+// Secrets (RESEND_API_KEY) and variables are set in the Cloudflare dashboard, not here; see README.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nadrix",
+  "compatibility_date": "2026-11-23",
+  "assets": {
+    "binding": "ASSETS",
+    // /about serves about.html; /about.html and /about/ redirect to /about
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

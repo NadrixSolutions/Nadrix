@@ -1,0 +1,7 @@
+# The first site used .html addresses; send old links and search results to the clean URLs.
+/index.html         /               301
+/about.html         /about          301
+/systems.html       /systems        301
+/industries.html    /industries     301
+/blogs-events.html  /blogs-events   301
+/contact.html       /contact        301

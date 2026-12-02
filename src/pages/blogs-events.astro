@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Cta from '../components/Cta.astro';
-import { getPosts, getEvents, formatDateRange, postUrl, TOPIC_LABELS, type Topic } from '../lib/content';
+import { getPosts, getEvents, formatDateRange, postUrl, todayInIndia, TOPIC_LABELS, type Topic } from '../lib/content';
 
 const TOPICS = Object.keys(TOPIC_LABELS) as Topic[];
 
@@ -10,39 +9,29 @@ const allPosts = await getPosts();
 const featured = allPosts.find((p) => p.featured) ?? allPosts[0];
 const posts = featured ? [featured, ...allPosts.filter((p) => p !== featured)] : [];
 
-// "Today" in India, where the events are. Content is rebuilt whenever it's published, and
-// js/main.js re-checks dates in the browser so a stale build never shows a finished event as next.
-const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+// Content is rebuilt whenever it's published, and public/js/blogs-events.js re-checks the dates in
+// the browser, so a stale build never shows a finished event as next.
+const today = todayInIndia();
 const events = await getEvents(); // newest first
 const upcoming = events.filter((e) => e.endDate >= today).reverse(); // soonest first
 const past = events.filter((e) => e.endDate < today);
-
-// Splits hyphenated words like "oil-air" into a no-wrap span so they don't break across lines.
-const titleParts = (title: string) => title.split(/(\S+-\S+)/).filter(Boolean);
 ---
-<BaseLayout title="Blogs & Events — Nadrix Solutions" description="Practical notes on lubrication systems, and where to meet the Nadrix team next." current="blogs" headerRule>
+<BaseLayout title="Blogs & Events — Nadrix Solutions" description="Practical notes on lubrication systems, and where to meet the Nadrix team next." page="blogs-events" current="blogs">
+  <section class="be-head" aria-labelledby="be-title">
+    <div class="container be-head__row">
+      <h1 class="display be-head__title" id="be-title" data-split>Blogs &amp; events</h1>
+      <p class="be-head__lead" data-reveal>Practical notes on lubrication systems, and where to meet the Nadrix team next.</p>
+    </div>
+  </section>
 
-  <!-- Intro -->
-  <div class="container page-intro">
-    <h1 class="heading heading--48 heading--navy">Blogs &amp; events</h1>
-    <p class="page-intro__lead">Practical notes on lubrication systems, and where to meet the Nadrix team next.</p>
-  </div>
-
-  <!-- Next event. Every upcoming event is rendered; js/main.js shows the one whose turn it is
+  <!-- Next event. Every upcoming event is rendered; the page script shows the one whose turn it is
        (data-show-after = the previous event's end, data-hide-after = its own end). -->
   {upcoming.map((e, i) => (
-    <div class="container">
-      <section
-        class="next-event"
-        aria-labelledby={`next-event-${i}`}
-        data-hide-after={e.endDate}
-        data-show-after={i > 0 ? upcoming[i - 1].endDate : undefined}
-        hidden={i > 0}
-      >
+    <section class="container next-event-slot" aria-labelledby={`next-event-${i}`} data-hide-after={e.endDate} data-show-after={i > 0 ? upcoming[i - 1].endDate : undefined} hidden={i > 0}>
+      <div class="next-event" data-nav="dark" data-reveal>
         <div class="next-event__body">
-          <p class="next-event__label">Next event</p>
-          <h2 class="heading heading--48 next-event__title" id={`next-event-${i}`}>{e.name}</h2>
-          {e.tagline && <p class="next-event__lead">{e.tagline}</p>}
+          <h2 class="next-event__title" id={`next-event-${i}`}>{e.name}</h2>
+          {e.tagline && <p class="next-event__sub">{e.tagline}</p>}
           <dl class="next-event__details">
             <div><dt>Date</dt><dd>{formatDateRange(e.startDate, e.endDate)}</dd></div>
             {e.stall && <div><dt>Stall</dt><dd>{e.stall}</dd></div>}
@@ -50,52 +39,35 @@ const titleParts = (title: string) => title.split(/(\S+-\S+)/).filter(Boolean);
           </dl>
           <a class="btn btn--primary" href={`mailto:${e.meetingEmail}?subject=${encodeURIComponent(`Meeting at ${e.name}`)}`}>Plan a meeting</a>
         </div>
-        <div class="next-event__media">
-          {e.image && <img src={e.image.url(1200)} alt={e.image.alt}>}
-        </div>
-      </section>
-    </div>
+        <div class="next-event__media">{e.image && <img src={e.image.url(1200)} alt={e.image.alt}>}</div>
+      </div>
+    </section>
   ))}
 
-  <!-- Blogs -->
-  <section class="posts" id="blogs" aria-labelledby="blogs-title">
+  <section class="posts" id="blogs" aria-labelledby="posts-title">
     <div class="container">
       <div class="posts__header">
-        <h2 class="heading heading--36" id="blogs-title">Blogs</h2>
-        <div class="post-filter" role="group" aria-label="Filter blogs by topic">
-          <button class="post-filter__btn" type="button" aria-pressed="true" data-topic="all">All</button>
-          {TOPICS.map((t) => (
-            <button class="post-filter__btn" type="button" aria-pressed="false" data-topic={t}>{TOPIC_LABELS[t]}</button>
-          ))}
+        <h2 class="display posts__title" id="posts-title" data-split>Blogs</h2>
+        <div class="post-filter" role="group" aria-label="Filter articles by topic">
+          <button type="button" data-topic="all" aria-pressed="true">All</button>
+          {TOPICS.map((t) => <button type="button" data-topic={t} aria-pressed="false">{TOPIC_LABELS[t]}</button>)}
         </div>
       </div>
-
-      {posts.length === 0 && <p class="page-intro__lead">New articles are on their way.</p>}
-
+      {posts.length === 0 && <p class="be-head__lead">New articles are on their way.</p>}
       <!-- A card links to its article once the article has a body in Sanity -->
-      <div class="post-grid">
+      <div class="post-grid" data-reveal-group>
         {posts.map((p, i) => {
           const hasArticle = p.body.length > 0;
+          const Title = hasArticle ? 'a' : 'span';
           return (
-            <article class:list={['post-card', { 'post-card--featured': i === 0 }]} data-topic={p.topic}>
-              <div class="post-card__media">
-                <img
-                  src={p.image.url(i === 0 ? 1200 : 720)}
-                  alt={p.image.alt}
-                  loading={i === 0 ? undefined : 'lazy'}
-                >
-              </div>
+            <article class:list={['post-card', { 'post-card--featured': i === 0, 'post-card--link': hasArticle }]} data-topic={p.topic} data-cursor={hasArticle ? 'view' : undefined} data-cursor-label={hasArticle ? 'Read' : undefined} data-reveal>
+              <div class="post-card__media"><img src={p.image.url(i === 0 ? 1200 : 720)} alt={p.image.alt} loading={i < 3 ? undefined : 'lazy'}><span class="post-card__topic">{TOPIC_LABELS[p.topic]}</span></div>
               <div class="post-card__body">
-                <p class="post-card__topic">{TOPIC_LABELS[p.topic]}</p>
-                <h3 class="post-card__title">
-                  <a href={hasArticle ? postUrl(p.slug) : undefined}>
-                    {titleParts(p.title).map((part) => (/-/.test(part) && !/\s/.test(part) ? <span class="post-card__nowrap">{part}</span> : part))}
-                  </a>
-                </h3>
+                <h3 class="post-card__title"><Title href={hasArticle ? postUrl(p.slug) : undefined}>{p.title}</Title></h3>
                 <p class="post-card__desc">{p.excerpt}</p>
-                {hasArticle && (
-                  <span class="post-card__more">Read article <img src="/assets/icons/arrow-right-up-orange.svg" alt="" width="20" height="20"></span>
-                )}
+                {hasArticle
+                  ? <p class="post-card__more">Read article <img src="/assets/icons/arrow-up-right-ink.svg" alt=""></p>
+                  : <p class="post-card__more">Full article coming soon</p>}
               </div>
             </article>
           );
@@ -104,22 +76,19 @@ const titleParts = (title: string) => title.split(/(\S+-\S+)/).filter(Boolean);
     </div>
   </section>
 
-  <!-- Past events. Upcoming ones are included hidden; js/main.js reveals each after its end date. -->
-  <section class="past-events" id="events" aria-labelledby="past-events-title">
+  <!-- Past events. Upcoming ones are included hidden; the page script reveals each after its end date. -->
+  <section class="past-events" id="events" aria-labelledby="past-title" hidden={past.length === 0}>
     <div class="container">
-      <h2 class="heading heading--36" id="past-events-title">Past events</h2>
+      <h2 class="display past-events__title" id="past-title" data-split>Past events</h2>
       <ul class="event-list">
         {[...upcoming].reverse().concat(past).map((e) => {
           const isUpcoming = e.endDate >= today;
           return (
-            <li class="event-row" data-show-after={isUpcoming ? e.endDate : undefined} hidden={isUpcoming}>
-              <span class="event-row__date">{formatDateRange(e.startDate, e.endDate)}</span>
-              <div class="event-row__name">
-                <h3>{e.name}</h3>
-                {e.tagline && <p>{e.tagline}</p>}
-              </div>
-              <span class="event-row__venue">{e.venue}</span>
-              {e.stall && <span class="event-row__stall">Stall {e.stall}</span>}
+            <li class="event-row" data-show-after={isUpcoming ? e.endDate : undefined} hidden={isUpcoming} data-reveal>
+              <p class="event-row__date">{formatDateRange(e.startDate, e.endDate)}</p>
+              <div class="event-row__name"><h3>{e.name}</h3>{e.tagline && <p>{e.tagline}</p>}</div>
+              <p class="event-row__venue">{e.venue}</p>
+              {e.stall && <p class="event-row__stall">Stall {e.stall}</p>}
             </li>
           );
         })}
@@ -127,6 +96,12 @@ const titleParts = (title: string) => title.split(/(\S+-\S+)/).filter(Boolean);
     </div>
   </section>
 
-  <Cta />
-
+  <section class="cta" data-nav="dark" aria-labelledby="cta-title">
+    <div class="cta__bg" aria-hidden="true"><img src="/assets/img/cta-blogs.jpg" alt=""></div>
+    <div class="container">
+      <h2 class="cta__title" id="cta-title" data-split>Keep your industry in motion.</h2>
+      <p class="cta__lead" data-reveal>Whether you’re designing new equipment, upgrading an installation or replacing a system, bring your requirements to Nadrix.</p>
+      <div class="cta__actions" data-reveal><a class="btn btn--primary" href="/contact">Talk to an expert</a><a class="btn btn--ghost" href="/contact#enquiry">Request company profile <img src="/assets/icons/arrow-up-right-white.svg" alt=""></a></div>
+    </div>
+  </section>
 </BaseLayout>

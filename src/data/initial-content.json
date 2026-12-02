@@ -8,8 +8,8 @@
       "featured": true,
       "publishedAt": "2026-11-01T09:00:00.000Z",
       "excerpt": "The right system depends on your lubrication points, operating conditions and maintenance requirements. Here’s how to compare the main options.",
-      "image": "blog-choosing-system.jpg",
-      "alt": "Engineer reviewing a lubrication system layout on screen"
+      "image": "post-choosing-system.jpg",
+      "alt": "An engineer comparing lubrication system layouts at a workstation"
     },
     {
       "slug": "wind-turbines-and-railways-friction-and-wear",
@@ -17,8 +17,8 @@
       "topic": "industries",
       "publishedAt": "2026-10-25T09:00:00.000Z",
       "excerpt": "How the right lubrication reduces friction, minimises wear and supports reliable operation on wind and rail equipment.",
-      "image": "industry-wind-railways.jpg",
-      "alt": "Wind turbines above open farmland"
+      "image": "post-wind-rail.jpg",
+      "alt": "Wind turbines beside a railway line"
     },
     {
       "slug": "oil-circulating-systems-for-bearings-and-gears",
@@ -26,8 +26,8 @@
       "topic": "systems",
       "publishedAt": "2026-10-18T09:00:00.000Z",
       "excerpt": "Continuously circulating, filtering and cooling oil protects components, removes heat and supports demanding operation.",
-      "image": "system-oil-circulating.webp",
-      "alt": "Oil circulating lubrication system"
+      "image": "post-oil-circulating.jpg",
+      "alt": "An oil circulating unit with twin motors"
     },
     {
       "slug": "annual-maintenance-contract-or-service-visits",
@@ -35,8 +35,8 @@
       "topic": "service",
       "publishedAt": "2026-10-11T09:00:00.000Z",
       "excerpt": "Two ways to care for a lubrication system throughout operation, and when replacing an existing system makes more sense.",
-      "image": "blog-maintenance.jpg",
-      "alt": "Technician measuring lubrication components"
+      "image": "post-maintenance.jpg",
+      "alt": "A technician servicing lubrication fittings"
     },
     {
       "slug": "dual-line-and-progressive-systems-in-steel-plants",
@@ -44,8 +44,8 @@
       "topic": "industries",
       "publishedAt": "2026-10-04T09:00:00.000Z",
       "excerpt": "A look at combined distribution configurations for rolling mills and steel plant machinery.",
-      "image": "industry-steel.jpg",
-      "alt": "Steel plant machinery"
+      "image": "ind-steel-in.jpg",
+      "alt": "Two engineers in hard hats checking a machine and its lubrication lines"
     },
     {
       "slug": "commissioning-and-operator-training",
@@ -53,8 +53,8 @@
       "topic": "service",
       "publishedAt": "2026-09-27T09:00:00.000Z",
       "excerpt": "From post-commissioning test runs to the everyday checks your operators and maintenance personnel need to know.",
-      "image": "blog-commissioning.jpg",
-      "alt": "Technician installing a lubrication pump"
+      "image": "post-commissioning.jpg",
+      "alt": "An engineer adjusting a lubrication pump"
     },
     {
       "slug": "oil-and-grease-lubrication-for-paper-machines",
@@ -62,8 +62,8 @@
       "topic": "industries",
       "publishedAt": "2026-09-20T09:00:00.000Z",
       "excerpt": "Tailoring lubrication systems to paper-machine components and continuous production requirements.",
-      "image": "industry-paper.jpg",
-      "alt": "Paper mill machinery"
+      "image": "post-paper.jpg",
+      "alt": "A paper roll on a paper machine"
     }
   ],
   "events": [
@@ -76,8 +76,10 @@
       "venue": "RDSO Stadium Ground, Lucknow, India",
       "stall": "201",
       "image": "event-innorail.jpg",
-      "alt": "Orange and white Vande Bharat express train on a railway line",
-      "meetingEmail": "sales@nadrixsolutions.com"
+      "alt": "An orange and white Vande Bharat train",
+      "meetingEmail": "sales@nadrixsolutions.com",
+      "banner": "banner-innorail.jpg",
+      "bannerAlt": "Meet us at Inno Rail 2026, lubrication engineered for railways. Stall 201, 26–28 Nov 2026, RDSO Stadium Ground, Lucknow, India."
     },
     {
       "id": "windergy-india-2026",
@@ -87,7 +89,9 @@
       "endDate": "2026-10-09",
       "venue": "Chennai Trade Centre, Chennai, India",
       "stall": "H2-A108",
-      "meetingEmail": "sales@nadrixsolutions.com"
+      "meetingEmail": "sales@nadrixsolutions.com",
+      "banner": "banner-windergy.jpg",
+      "bannerAlt": "Meet us at Windergy India 2026, lubrication engineered for wind power. Stall H2-A108, 7–9 Oct 2026, Chennai Trade Centre, Chennai, India."
     }
   ]
 }

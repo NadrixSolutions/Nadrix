@@ -2,17 +2,25 @@
 import Header, { type NavKey } from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+// Page styles and scripts live in public/: css/site.css + js/nx.js are shared, and each page
+// adds css/<page>.css and (if it has one) js/<page>.js. Page scripts run before NX.start(),
+// so markup they build gets the reveal animations too.
+type PageKey = 'home' | 'about' | 'systems' | 'industries' | 'blogs-events' | 'contact' | 'article';
+const PAGE_SCRIPTS: PageKey[] = ['home', 'about', 'industries', 'blogs-events', 'contact'];
+// Articles reuse the blog cards and CTA from the Blogs & events styles.
+const PAGE_STYLES: Partial<Record<PageKey, string[]>> = { article: ['blogs-events', 'article'] };
+
 interface Props {
   title: string;
   description: string;
-  current?: NavKey;
-  headerRule?: boolean;
+  page: PageKey;
+  current: NavKey;
   /** Absolute or root-relative image for social previews */
   ogImage?: string;
   ogType?: 'website' | 'article';
 }
 
-const { title, description, current = 'home', headerRule = false, ogImage, ogType = 'website' } = Astro.props;
+const { title, description, page, current, ogImage, ogType = 'website' } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImageUrl = ogImage && Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 ---
@@ -20,7 +28,7 @@ const ogImageUrl = ogImage && Astro.site ? new URL(ogImage, Astro.site).href : o
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
   {canonical && <link rel="canonical" href={canonical}>}
@@ -30,20 +38,23 @@ const ogImageUrl = ogImage && Astro.site ? new URL(ogImage, Astro.site).href : o
   {ogImageUrl && <meta property="og:image" content={ogImageUrl}>}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  {(PAGE_STYLES[page] ?? [page]).map((css) => <link rel="stylesheet" href={`/css/${css}.css`}>)}
   <slot name="head" />
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
+<Header current={current} />
 
-  <Header current={current} rule={headerRule} />
-
-  <main id="top">
-    <slot />
-  </main>
-
-  <Footer home={current === 'home'} />
-
-  <script is:inline src="/js/main.js"></script>
+<main id="top">
+  <slot />
+</main>
+<Footer />
+<div class="cursor-chip cursor-chip--view" aria-hidden="true"><span class="cursor-chip__in">View</span></div>
+<div class="cursor-chip cursor-chip--visit" aria-hidden="true"><span class="cursor-chip__in">Visit site <svg viewBox="0 0 16 16" fill="none"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<script is:inline src="/js/nx.js"></script>
+{PAGE_SCRIPTS.includes(page) && <script is:inline src={`/js/${page}.js`}></script>}
+<script is:inline>NX.start();</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Builds seed.ndjson from ../../src/data/initial-content.json so the posts and events that were
 // hard-coded on the site can be imported into Sanity once:  npm run seed
-// Images are uploaded from ../../public/assets/images. Posts are imported without a body:
+// Images are uploaded from ../../public/assets/img. Posts are imported without a body:
 // write each article in the Studio (the site only links a card to its article once it has a body).
 import fs from 'node:fs'
 import path from 'node:path'
@@ -11,7 +11,7 @@ const root = path.resolve(here, '../..')
 const content = JSON.parse(fs.readFileSync(path.join(root, 'src/data/initial-content.json'), 'utf8'))
 const image = (file, alt) => ({
   _type: 'image',
-  _sanityAsset: `image@${pathToFileURL(path.join(root, 'public/assets/images', file)).href}`,
+  _sanityAsset: `image@${pathToFileURL(path.join(root, 'public/assets/img', file)).href}`,
   alt,
 })
 
@@ -38,6 +38,7 @@ const docs = [
     stall: e.stall,
     meetingEmail: e.meetingEmail,
     ...(e.image ? {image: image(e.image, e.alt)} : {}),
+    ...(e.banner ? {banner: image(e.banner, e.bannerAlt)} : {}),
   })),
 ]
 

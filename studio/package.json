@@ -6,7 +6,8 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "deploy": "sanity deploy",
-    "seed": "node seed/build-seed.mjs && sanity dataset import seed/seed.ndjson production --missing"
+    "seed": "node seed/build-seed.mjs && sanity dataset import seed/seed.ndjson production --missing",
+    "update-images": "sanity exec seed/update-images.mjs --with-user-token"
   },
   "dependencies": {
     "@sanity/icons": "^5.3.0",

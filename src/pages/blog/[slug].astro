@@ -2,8 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { toHTML, uriLooksSafe } from '@portabletext/to-html';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Cta from '../../components/Cta.astro';
-import { getPosts, sanityImage, formatLongDate, TOPIC_LABELS, type Post } from '../../lib/content';
+import { getPosts, sanityImage, formatLongDate, postUrl, TOPIC_LABELS, type Post } from '../../lib/content';
 
 // One page per post that has an article body. Posts without a body only appear as cards.
 export const getStaticPaths = (async () => {
@@ -55,27 +54,27 @@ const jsonLd = {
 <BaseLayout
   title={`${post.seoTitle || post.title} — Nadrix Solutions`}
   description={post.seoDescription || post.excerpt}
+  page="article"
   current="blogs"
-  headerRule
   ogImage={post.image.url(1200, 630)}
   ogType="article"
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <article class="article">
-    <header class="container article__header">
-      <a class="article__back" href="/blogs-events#blogs">← All articles</a>
-      <p class="article__meta">
-        <span class="article__topic">{TOPIC_LABELS[post.topic]}</span>
+    <header class="container article__head">
+      <a class="article__back" href="/blogs-events#blogs"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 15 7 10l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> All articles</a>
+      <p class="article__meta" data-reveal>
+        <span class="post-card__topic article__topic">{TOPIC_LABELS[post.topic]}</span>
         <time datetime={post.publishedAt}>{formatLongDate(post.publishedAt)}</time>
       </p>
-      <h1 class="heading heading--48 heading--navy article__title">{post.title}</h1>
-      <p class="article__lead">{post.excerpt}</p>
+      <h1 class="display article__title" data-split>{post.title}</h1>
+      <p class="article__lead" data-reveal>{post.excerpt}</p>
     </header>
 
     <div class="container">
-      <div class="article__hero">
-        <img src={post.image.url(1600, 900)} alt={post.image.alt}>
+      <div class="article__hero" data-drift-box>
+        <img src={post.image.url(1600, 900)} alt={post.image.alt} fetchpriority="high" data-drift="14">
       </div>
     </div>
 
@@ -85,22 +84,19 @@ const jsonLd = {
   </article>
 
   {related.length > 0 && (
-    <section class="posts" aria-labelledby="related-title">
+    <section class="posts article__related" aria-labelledby="related-title">
       <div class="container">
         <div class="posts__header">
-          <h2 class="heading heading--36" id="related-title">More articles</h2>
+          <h2 class="display posts__title" id="related-title" data-split>More articles</h2>
         </div>
-        <div class="post-grid">
+        <div class="post-grid" data-reveal-group>
           {related.map((p) => (
-            <article class="post-card" data-topic={p.topic}>
-              <div class="post-card__media">
-                <img src={p.image.url(720)} alt={p.image.alt} loading="lazy">
-              </div>
+            <article class="post-card post-card--link" data-topic={p.topic} data-cursor="view" data-cursor-label="Read" data-reveal>
+              <div class="post-card__media"><img src={p.image.url(720)} alt={p.image.alt} loading="lazy"><span class="post-card__topic">{TOPIC_LABELS[p.topic]}</span></div>
               <div class="post-card__body">
-                <p class="post-card__topic">{TOPIC_LABELS[p.topic]}</p>
-                <h3 class="post-card__title"><a href={`/blog/${p.slug}`}>{p.title}</a></h3>
+                <h3 class="post-card__title"><a href={postUrl(p.slug)}>{p.title}</a></h3>
                 <p class="post-card__desc">{p.excerpt}</p>
-                <span class="post-card__more">Read article <img src="/assets/icons/arrow-right-up-orange.svg" alt="" width="20" height="20"></span>
+                <p class="post-card__more">Read article <img src="/assets/icons/arrow-up-right-ink.svg" alt=""></p>
               </div>
             </article>
           ))}
@@ -109,5 +105,12 @@ const jsonLd = {
     </section>
   )}
 
-  <Cta />
+  <section class="cta" data-nav="dark" aria-labelledby="cta-title">
+    <div class="cta__bg" aria-hidden="true"><img src="/assets/img/cta-blogs.jpg" alt=""></div>
+    <div class="container">
+      <h2 class="cta__title" id="cta-title" data-split>Keep your industry in motion.</h2>
+      <p class="cta__lead" data-reveal>Whether you’re designing new equipment, upgrading an installation or replacing a system, bring your requirements to Nadrix.</p>
+      <div class="cta__actions" data-reveal><a class="btn btn--primary" href="/contact">Talk to an expert</a><a class="btn btn--ghost" href="/contact#enquiry">Request company profile <img src="/assets/icons/arrow-up-right-white.svg" alt=""></a></div>
+    </div>
+  </section>
 </BaseLayout>

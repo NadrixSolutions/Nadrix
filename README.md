@@ -1,82 +1,103 @@
 # Nadrix Solutions website
 
-Astro site deployed on Vercel. Blog posts and events come from **Sanity**; the contact-page enquiry form sends email through **Resend**.
+Astro site on **Cloudflare Workers**. Blog posts and events come from **Sanity**; the contact-page enquiry form sends email through **Resend**.
 
 ```
 src/
-  pages/             one .astro file per page (markup carried over from the original HTML)
+  pages/             one .astro file per page (markup from the redesign)
     blog/[slug].astro   article pages, built from Sanity
-    api/enquiry.ts      serverless function: enquiry form → Resend
-  layouts/BaseLayout.astro   <head>, header, footer
-  components/        Header, Footer, Cta
+    api/enquiry.ts      enquiry form → Resend (runs in the Worker)
+    404.astro
+  layouts/BaseLayout.astro   <head>, header, footer, scripts
+  components/        Header, Footer
   lib/content.ts     reads posts & events from Sanity at build time
-  data/initial-content.json  the original hard-coded posts/events (seed + fallback)
-public/              css/, js/, assets/ served as-is (same paths as before)
+  data/initial-content.json  the original posts/events (seed + fallback)
+public/
+  css/site.css       shared styles; css/<page>.css per page
+  js/nx.js           shared motion: floating nav, cursors, reveals, drift
+  js/<page>.js       page interactions (home carousel/partners/marquee, filters, form…)
+  assets/            img/, icons/, video/
+  _redirects         old .html addresses → clean URLs (301)
 studio/              Sanity Studio (separate app, deployed to nadrix.sanity.studio)
+wrangler.jsonc       Cloudflare Worker settings
 ```
 
-URLs are now clean (`/about`, `/blog/<slug>`). The old `.html` addresses 301-redirect to them.
+Every page is prerendered at build time. Only `/api/enquiry` runs on request, in the Worker. URLs are clean (`/about`, `/blog/<slug>`).
 
 ## Local development
 
 ```bash
 npm install
-cp .env.example .env      # fill in values (all optional for local work)
+cp .env.example .env      # fill in what you need (all optional)
 npm run dev               # http://localhost:4321
+npm run preview           # production build served by Cloudflare's runtime (http://localhost:8787)
 ```
 
-With no `PUBLIC_SANITY_PROJECT_ID`, the site uses `src/data/initial-content.json`, so it looks exactly like before. With no `RESEND_API_KEY`, the form shows the "send it from your email app" fallback.
+Without `PUBLIC_SANITY_PROJECT_ID`, the site uses `src/data/initial-content.json`. Without `RESEND_API_KEY`, the form offers the "send it from your email app" fallback.
 
-## One-time setup
+## Content in Sanity
 
-### 1. Sanity (blogs & events)
+- **Blog posts:** a card links to its article page once the post has a body. Use the **Heading** and **Subheading** styles for section titles, and bullets for lists, so the article page can lay them out.
+- **Events:** the soonest event whose end date hasn't passed is the **Next event** on Blogs & events. Ended events move to **Past events**.
+- **Home page banner (events):** optional 1440 × 450 artwork. Upcoming events that have one rotate in the carousel on the home page. When none are upcoming, the carousel is hidden.
+- Each build works out upcoming vs past, and the page scripts re-check the date in the browser, so a finished event drops out on time even if nothing was published since.
 
-1. Create the project and log in (opens a browser):
-   ```bash
-   cd studio
-   npm install
-   npx sanity login
-   npx sanity projects create "Nadrix website"     # note the project ID it prints
-   ```
-   Or create it at [sanity.io/manage](https://www.sanity.io/manage). Make sure a dataset called `production` exists (`npx sanity dataset create production --visibility public`), then copy `studio/.env.example` to `studio/.env` and set `SANITY_STUDIO_PROJECT_ID`.
-2. Import the existing 7 posts and 2 events (with their images):
-   ```bash
-   npm run seed
-   ```
-   Posts are imported **without article text**. A blog card only links to its article page once the post has a body, so write the articles in the Studio when ready.
-3. Run the Studio locally (`npm run dev`, port 3333) or host it for the team:
-   ```bash
-   npm run deploy          # → https://nadrix.sanity.studio
-   ```
-   Invite editors at sanity.io/manage → project → Members.
-4. In **sanity.io/manage → API → CORS origins**, add `http://localhost:4321`. The site reads at build time, so production doesn't need a CORS entry.
+To move the posts and events that were seeded earlier onto the redesign's photos, and add the two event banners:
 
-### 2. Resend (enquiry form)
+```bash
+cd studio
+npm run update-images
+```
 
-1. Create an account at [resend.com](https://resend.com) and **add and verify the domain** `nadrixsolutions.com` (Domains → Add, then add the DNS records it shows at the domain's DNS provider).
-2. Create an API key with *Sending access*.
-3. The "from" address must be on that verified domain, e.g. `Nadrix Website <website@nadrixsolutions.com>`. Replies go straight to the visitor (reply-to is set to their email).
+Studio: `npm run dev` (port 3333) or `npm run deploy` (→ https://nadrix.sanity.studio). Invite editors at sanity.io/manage → project → Members.
 
-### 3. Vercel
+## Cloudflare setup
 
-In the Vercel project:
+### 1. Create the Worker from the Git repository
 
-1. **Settings → Build & Deployment → Framework Preset: Astro.** It was a plain static site before. Build command `npm run build`, output is handled by the adapter.
-2. **Settings → Environment Variables** (Production + Preview):
+Cloudflare dashboard → **Workers & Pages** → **Create** → **Import a repository** → pick `hellotrotstudios/Nadrix`.
 
-   | Name | Value |
-   |---|---|
-   | `PUBLIC_SANITY_PROJECT_ID` | from step 1 |
-   | `PUBLIC_SANITY_DATASET` | `production` |
-   | `RESEND_API_KEY` | from step 2 |
-   | `ENQUIRY_FROM` | `Nadrix Website <website@nadrixsolutions.com>` |
-   | `ENQUIRY_TO_SALES` | `sales@nadrixsolutions.com` |
-   | `ENQUIRY_TO_TECHNICAL` | `pandurang.patole@nadrixsolutions.com` |
-   | `SITE_URL` | the live domain, e.g. `https://www.nadrixsolutions.com` |
+- Production branch: `main`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
 
-3. **Rebuild on publish:** Vercel → Settings → Git → *Deploy Hooks* → create one (branch `main`), copy its URL. Then in sanity.io/manage → API → *Webhooks* → Create: URL = the deploy hook, dataset `production`, trigger on create/update/delete, filter `_type in ["post", "event"]`, HTTP method POST. Publishing in the Studio now redeploys the site in about a minute.
+The Worker's name must match `name` in `wrangler.jsonc` (`nadrix`). The site is then served at `https://nadrix.<your-subdomain>.workers.dev`, and every push to `main` rebuilds it. Pushes to other branches get preview URLs.
 
-## How events work
+### 2. Variables
 
-- The soonest event whose end date hasn't passed is shown as **Next event**. Events that have ended are listed under **Past events**.
-- Each build works this out, and `public/js/main.js` re-checks the dates in the browser, so a finished event moves to "Past" on time even if nothing was published since.
+**Build variables** (Worker → Settings → **Build** → Variables and secrets). These are read when the pages are built:
+
+| Name | Value |
+|---|---|
+| `PUBLIC_SANITY_PROJECT_ID` | `77cw40q2` |
+| `PUBLIC_SANITY_DATASET` | `production` |
+| `SITE_URL` | the live address, e.g. `https://nadrix.<subdomain>.workers.dev`, later `https://www.nadrixsolutions.com` |
+
+**Runtime variables** (Worker → Settings → **Variables and Secrets**). The enquiry form reads these when it runs:
+
+| Name | Type | Value |
+|---|---|---|
+| `RESEND_API_KEY` | Secret | from resend.com/api-keys |
+| `ENQUIRY_FROM` | Text | `Nadrix Website <onboarding@resend.dev>` until the domain is verified, then `Nadrix Website <website@nadrixsolutions.com>` |
+| `ENQUIRY_TO_SALES` | Text | `sales@nadrixsolutions.com` (your own Resend account email while testing with `onboarding@resend.dev`) |
+| `ENQUIRY_TO_TECHNICAL` | Text | `pandurang.patole@nadrixsolutions.com` (likewise) |
+
+### 3. Rebuild when content is published
+
+1. Worker → Settings → **Builds** → **Deploy Hooks** → create one for branch `main`, and copy its URL.
+2. sanity.io/manage → project → **API** → **Webhooks** → Create:
+   - URL: the deploy hook URL
+   - Dataset: `production`
+   - Trigger on: create, update, delete
+   - Filter: `_type in ["post", "event"]`
+   - HTTP method: POST
+
+Publishing in the Studio now rebuilds the site in a minute or two. Keep the hook URL private: anyone who has it can start a build.
+
+### 4. Custom domain (later)
+
+Worker → Settings → **Domains & Routes** → Add → Custom domain → `www.nadrixsolutions.com` (the domain's DNS must be on Cloudflare). Then update `SITE_URL` and redeploy.
+
+### Resend domain
+
+In resend.com → Domains, add and verify `nadrixsolutions.com` (it lists DNS records to add). Until then, mail can only come from `onboarding@resend.dev` and go to the Resend account's own email.

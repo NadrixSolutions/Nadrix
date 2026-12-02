@@ -49,6 +49,23 @@ export const event = defineType({
       ],
     }),
     defineField({
+      name: 'banner',
+      title: 'Home page banner',
+      type: 'image',
+      description:
+        'Optional. 1440 × 450 artwork for the carousel on the home page, shown until the event ends. ' +
+        'The whole image is shown, never cropped.',
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+          description: 'Say what the banner says, e.g. "Meet us at Inno Rail 2026, stall 201, 26–28 Nov 2026, Lucknow."',
+          validation: (rule) => rule.required(),
+        }),
+      ],
+    }),
+    defineField({
       name: 'meetingEmail',
       title: 'Meeting requests go to',
       type: 'string',

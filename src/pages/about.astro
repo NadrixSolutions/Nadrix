@@ -1,166 +1,115 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="About us — Nadrix Solutions" description="Nadrix Solutions brings together global lubrication technology and local engineering expertise, from application planning to installation, commissioning and ongoing service." current="about">
-
-  <!-- Hero card (Figma 481:1330 desktop · 514:6356 mobile) — same card as the Systems page -->
-  <section class="sys-hero sys-hero--about" aria-labelledby="about-title">
-    <picture class="sys-hero__media">
-      <source media="(max-width: 767px)" srcset="/assets/images/about-hero-mobile.jpg">
-      <img class="sys-hero__img" src="/assets/images/about-hero.jpg" alt="Nadrix lubrication pump with an orange reservoir lid in a machine shop">
-    </picture>
-    <div class="sys-hero__copy">
-      <p class="sys-hero__eyebrow">About us</p>
-      <h1 class="sys-hero__title" id="about-title">The system matters.<br>So does the partner.</h1>
+<BaseLayout title="About us — Nadrix Solutions" description="Nadrix Solutions brings together global lubrication technology and local engineering expertise, from application planning to installation, commissioning and ongoing service." page="about" current="about">
+  <section class="page-hero" data-nav="dark" data-drift-box aria-labelledby="about-title">
+    <img class="page-hero__img" src="/assets/img/hero-about-team.jpg" alt="" fetchpriority="high" data-drift="16" style="object-position: 60% 40%">
+    <div class="page-hero__copy">
+      <h1 class="page-hero__title" id="about-title">The system matters.<br>So does the partner.</h1>
+      <p class="page-hero__lead">Global lubrication technology, applied by a local engineering team that stays with you from planning to service.</p>
     </div>
   </section>
 
-  <!-- Intro + stats (481:1337) -->
-  <section class="about-intro" aria-label="Who we are">
-    <div class="container about-wrap about-intro__inner">
-      <div class="about-intro__lead" data-reveal>
+  <section class="ab-intro" aria-label="Who we are">
+    <div class="container ab-intro__grid">
+      <div class="ab-intro__lead" data-reveal>
         <p>Nadrix Solutions brings together global lubrication technology and local engineering expertise. We design and supply customised systems around your machinery, operating conditions and maintenance needs.</p>
         <p>From application planning and component selection to installation, commissioning and ongoing service, we work alongside your team to help keep operations moving.</p>
       </div>
-      <ul class="about-stats" data-reveal-group>
-        <li class="about-stat" data-reveal-item><span class="about-stat__value">8+</span><span class="about-stat__label">industries served, from cement and steel to wind and rail</span></li>
-        <li class="about-stat" data-reveal-item><span class="about-stat__value">02</span><span class="about-stat__label">offices in Maharashtra — Pune and Mumbai</span></li>
-        <li class="about-stat about-stat--wide" data-reveal-item><span class="about-stat__value">ISO 9001:2015</span><span class="about-stat__label">certified quality management</span></li>
-      </ul>
+      <dl class="ab-stats" data-reveal-group>
+        <div class="ab-stat" data-reveal><dt class="ab-stat__label">Industries served, from cement and steel to wind and rail</dt><dd class="ab-stat__value"><span data-count="8">8</span>+</dd></div>
+        <div class="ab-stat" data-reveal><dt class="ab-stat__label">Offices in Maharashtra: Pune and Mumbai</dt><dd class="ab-stat__value">02</dd></div>
+        <div class="ab-stat ab-stat--wide" data-reveal><dt class="ab-stat__label">Certified quality management</dt><dd class="ab-stat__value">ISO 9001:2015</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- Process (481:1359) -->
-  <section class="about-process" aria-labelledby="process-title">
-    <div class="container about-wrap">
-      <div class="about-process__head">
-        <h2 class="heading about-title" id="process-title">From first plan to ongoing performance.</h2>
-        <p class="about-process__lead" data-reveal>One partner through every stage — continuity from planning to commissioning and service.</p>
+  <section class="ab-process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="display" id="process-title" data-split>From first plan to ongoing performance.</h2>
+        <p class="lead" data-reveal>One partner through every stage, with continuity from planning to commissioning and service.</p>
       </div>
-      <ol class="about-steps" data-reveal-group>
-        <li class="about-step" data-reveal-item>
-          <span class="about-step__num">01</span>
-          <h3 class="about-step__title">Engineering</h3>
-          <p class="about-step__desc">Application review, system selection and customised layouts.</p>
-        </li>
-        <li class="about-step" data-reveal-item>
-          <span class="about-step__num">02</span>
-          <h3 class="about-step__title">Supply</h3>
-          <p class="about-step__desc">Lubrication systems, components and fluid connections.</p>
-        </li>
-        <li class="about-step" data-reveal-item>
-          <span class="about-step__num">03</span>
-          <h3 class="about-step__title">Installation</h3>
-          <p class="about-step__desc">Installation guidance, commissioning and operator training.</p>
-        </li>
-        <li class="about-step" data-reveal-item>
-          <span class="about-step__num">04</span>
-          <h3 class="about-step__title">Service &amp; support</h3>
-          <p class="about-step__desc">Maintenance visits, troubleshooting and system upgrades.</p>
-        </li>
+      <ol class="ab-steps" data-reveal-group>
+        <li class="ab-step" data-reveal><span class="ab-step__num">01</span><h3 class="ab-step__title">Engineering</h3><p class="ab-step__desc">Application review, system selection and customised layouts.</p></li>
+        <li class="ab-step" data-reveal><span class="ab-step__num">02</span><h3 class="ab-step__title">Supply</h3><p class="ab-step__desc">Lubrication systems, components and fluid connections.</p></li>
+        <li class="ab-step" data-reveal><span class="ab-step__num">03</span><h3 class="ab-step__title">Installation</h3><p class="ab-step__desc">Installation guidance, commissioning and operator training.</p></li>
+        <li class="ab-step" data-reveal><span class="ab-step__num">04</span><h3 class="ab-step__title">Service &amp; support</h3><p class="ab-step__desc">Maintenance visits, troubleshooting and system upgrades.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- Feature cards (514:6318) -->
-  <section class="about-features" aria-label="How we work">
-    <div class="container about-wrap about-features__grid" data-reveal-group>
-      <article class="feature-card feature-card--a" data-reveal-item>
-        <div class="feature-card__media">
-          <img src="/assets/images/about-feature-assembly.jpg" alt="Lubrication assembly with orange reservoir caps, pressure gauges and distributor blocks" loading="lazy">
-        </div>
-        <div class="feature-card__panel">
-          <span class="feature-card__glyph" aria-hidden="true">◇</span>
-          <h3 class="feature-card__title">Built on understanding what machinery needs.</h3>
-          <p class="feature-card__desc">We start by understanding your equipment, lubrication points and operating environment. This insight guides how we select components, plan the system and support its integration.</p>
-          <a class="btn-line" href="/#expertise">Our expertise <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></a>
-        </div>
-      </article>
-      <article class="feature-card feature-card--b" data-reveal-item>
-        <div class="feature-card__media">
-          <img src="/assets/images/about-feature-precision.jpg" alt="Gear unit with an oil reservoir and orange lubrication lines" loading="lazy">
-        </div>
-        <div class="feature-card__panel">
-          <span class="feature-card__glyph" aria-hidden="true">✧</span>
-          <h3 class="feature-card__title">Precision for complex applications.</h3>
-          <ul class="feature-card__list">
-            <li>Application-led system selection</li>
-            <li>Custom integration and monitoring</li>
-            <li>Support across the system lifecycle</li>
-          </ul>
-          <a class="btn-line" href="/systems">Our systems <img src="/assets/icons/arrow-right-up-ink.svg" alt="" width="20" height="20"></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Key benefits (481:1404) -->
-  <section class="about-benefits" aria-labelledby="benefits-title">
-    <div class="container about-benefits__inner">
-      <div class="about-benefits__intro">
-        <h2 class="heading about-benefits__title" id="benefits-title">Better control.<br>Less manual effort.</h2>
-        <p class="about-benefits__lead" data-reveal>Moving from manual greasing to a centralized system changes how your machines are maintained — and how long they last.</p>
-      </div>
-      <ul class="about-benefits__grid" data-reveal-group>
-        <li class="benefit" data-reveal-item>
-          <img class="benefit__icon" src="/assets/icons/benefit-trending.svg" alt="" width="28" height="28">
-          <h3 class="benefit__title">Longer component life</h3>
-          <p class="benefit__desc">Consistent lubrication reduces friction and wear on bearings, gears and guideways.</p>
-        </li>
-        <li class="benefit" data-reveal-item>
-          <img class="benefit__icon" src="/assets/icons/benefit-clock.svg" alt="" width="28" height="28">
-          <h3 class="benefit__title">Less unplanned downtime</h3>
-          <p class="benefit__desc">Points are lubricated while the machine runs — no stops for manual greasing.</p>
-        </li>
-        <li class="benefit" data-reveal-item>
-          <img class="benefit__icon" src="/assets/icons/benefit-droplet.svg" alt="" width="28" height="28">
-          <h3 class="benefit__title">Lower lubricant consumption</h3>
-          <p class="benefit__desc">Metered doses replace over-greasing, cutting lubricant use and waste.</p>
-        </li>
-        <li class="benefit" data-reveal-item>
-          <img class="benefit__icon" src="/assets/icons/benefit-shield.svg" alt="" width="28" height="28">
-          <h3 class="benefit__title">Safer maintenance</h3>
-          <p class="benefit__desc">Technicians no longer need to reach hot, moving or hard-to-access points.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Capabilities (481:1440) -->
-  <section class="about-cap" aria-labelledby="cap-title">
-    <div class="container about-wrap about-cap__inner">
-      <div class="about-cap__photos" data-reveal-group>
-        <img class="about-cap__photo about-cap__photo--main" src="/assets/images/about-team-main.jpg" alt="Nadrix engineers working on a lubrication pump at a customer site" loading="lazy" data-reveal-item>
-        <img class="about-cap__photo about-cap__photo--tilt" src="/assets/images/about-team-2.jpg" alt="Technician connecting lubrication lines to a motor" loading="lazy" data-reveal-item>
-        <img class="about-cap__photo" src="/assets/images/about-team-3.jpg" alt="Engineers reviewing a system layout together" loading="lazy" data-reveal-item>
-      </div>
-      <div class="about-cap__copy">
-        <h2 class="heading about-title" id="cap-title">Turning requirements into working systems.</h2>
-        <p class="about-cap__lead" data-reveal>From engineering and application planning through integration, commissioning and on-site service.</p>
-        <ul class="about-cap__list" data-reveal-group>
-          <li data-reveal-item><h3>Engineering &amp; application planning</h3><p>Application review, system selection and customised layouts.</p></li>
-          <li data-reveal-item><h3>System integration &amp; commissioning</h3><p>Assembly, testing and commissioning for reliable operation.</p></li>
-          <li data-reveal-item><h3>Technical service &amp; training</h3><p>On-site support, operator training and ongoing maintenance.</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quality banner (481:1464) -->
-  <section class="about-quality" aria-labelledby="quality-title">
-    <picture class="about-quality__media" aria-hidden="true">
-      <source media="(max-width: 767px)" srcset="/assets/images/about-quality-mobile.jpg">
-      <img src="/assets/images/about-quality.jpg" alt="" loading="lazy">
-    </picture>
-    <div class="container about-wrap about-quality__inner">
-      <p class="about-quality__eyebrow">Quality</p>
-      <h2 class="heading about-quality__title" id="quality-title">Quality in every<br>connection.</h2>
-      <p class="about-quality__lead" data-reveal>Careful component selection, installation checks and commissioning support help build confidence in every system.</p>
-      <a class="btn btn--outline btn--cta" href="/contact" data-reveal>
-        Contact us
-        <span class="btn__arrow-diag"><img src="/assets/icons/arrow-right-up.svg" alt="" width="20" height="20"></span>
+  <section class="ab-features" aria-label="How we work">
+    <div class="container ab-features__grid" data-reveal-group>
+      <a class="feature" href="/#expertise" data-cursor="view" data-reveal>
+        <span class="feature__media"><img src="/assets/img/about-feature-assembly.jpg" alt="Lubrication pumps and distributors on a workbench" width="604" height="320" loading="lazy"></span>
+        <span class="feature__panel">
+          <span class="feature__title">Built on understanding what machinery needs.</span>
+          <span class="feature__desc">We start by understanding your equipment, lubrication points and operating environment. This insight guides how we select components, plan the system and support its integration.</span>
+          <span class="feature__go btn btn--outline btn--sm">Our expertise <img src="/assets/icons/arrow-up-right-ink.svg" alt="" width="20" height="20"></span>
+        </span>
+      </a>
+      <a class="feature" href="/systems" data-cursor="view" data-reveal>
+        <span class="feature__media"><img src="/assets/img/about-feature-precision.jpg" alt="A lubrication gear unit in a workshop" width="604" height="320" loading="lazy"></span>
+        <span class="feature__panel">
+          <span class="feature__title">Precision for complex applications.</span>
+          <span class="feature__list"><span>Application-led system selection</span><span>Custom integration and monitoring</span><span>Support across the system lifecycle</span></span>
+          <span class="feature__go btn btn--outline btn--sm">Our systems <img src="/assets/icons/arrow-up-right-ink.svg" alt="" width="20" height="20"></span>
+        </span>
       </a>
     </div>
   </section>
 
+  <!-- Better control: what a centralized system changes, as four cards -->
+  <section class="ab-benefits" data-nav="dark" aria-labelledby="benefits-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="display ab-benefits__title" id="benefits-title" data-split>Better control.<br>Less manual effort.</h2>
+        <p class="lead ab-benefits__lead" data-reveal>Moving from manual greasing to a centralized system changes how your machines are maintained, and how long they last.</p>
+      </div>
+
+      <ul class="gains" data-reveal-group>
+        <li class="gain" data-reveal><span class="gain__icon"><img src="/assets/icons/benefit-life.svg" alt="" width="28" height="28"></span><p class="gain__label">Component life</p><p class="gain__big">Longer</p><p class="gain__desc">Consistent lubrication reduces friction and wear on bearings, gears and guideways.</p></li>
+        <li class="gain" data-reveal><span class="gain__icon"><img src="/assets/icons/benefit-downtime.svg" alt="" width="28" height="28"></span><p class="gain__label">Unplanned downtime</p><p class="gain__big">Less</p><p class="gain__desc">Points are lubricated while the machine runs, with no stops for manual greasing.</p></li>
+        <li class="gain" data-reveal><span class="gain__icon"><img src="/assets/icons/benefit-consumption.svg" alt="" width="28" height="28"></span><p class="gain__label">Lubricant consumption</p><p class="gain__big">Lower</p><p class="gain__desc">Metered doses replace over-greasing, cutting lubricant use and waste.</p></li>
+        <li class="gain" data-reveal><span class="gain__icon"><img src="/assets/icons/benefit-safety.svg" alt="" width="28" height="28"></span><p class="gain__label">Maintenance access</p><p class="gain__big">Safer</p><p class="gain__desc">Technicians no longer need to reach hot, moving or hard-to-access points.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Turning requirements into working systems: one seamless strip, drawing to installed unit -->
+  <section class="ab-cap" id="ab-cap" aria-labelledby="cap-title">
+    <div class="ab-cap__pin">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="display" id="cap-title" data-split>Turning requirements into working systems.</h2>
+          <p class="lead" data-reveal>From engineering and application planning through integration, commissioning and on-site service.</p>
+        </div>
+        <div class="strip" data-reveal>
+          <div class="strip__frame">
+            <img class="strip__img" src="/assets/img/process-strip.jpg" alt="One lubrication pump unit shown in four stages from left to right: a blueprint drawing, a blue 3D design model, machined parts being assembled, and the finished unit with its reservoir and lubrication lines." width="2688" height="1152" loading="lazy">
+            <span class="strip__marker" aria-hidden="true"></span>
+          </div>
+        </div>
+        <ol class="stages" id="stages">
+          <li class="stage" style="--from:0;--to:.22;--py:78%"><span class="stage__bar" aria-hidden="true"><i></i></span><span class="stage__img" aria-hidden="true"></span><h3 class="stage__title">Engineering &amp; application planning</h3><p class="stage__desc">Application review, system selection and customised layouts.</p></li>
+          <li class="stage" style="--from:.22;--to:.46;--py:48%"><span class="stage__bar" aria-hidden="true"><i></i></span><span class="stage__img" aria-hidden="true"></span><h3 class="stage__title">System design</h3><p class="stage__desc">Pumps, distributors, controls and monitoring selected for your application.</p></li>
+          <li class="stage" style="--from:.46;--to:.72;--py:52%"><span class="stage__bar" aria-hidden="true"><i></i></span><span class="stage__img" aria-hidden="true"></span><h3 class="stage__title">System integration &amp; commissioning</h3><p class="stage__desc">Assembly, testing and commissioning for reliable operation.</p></li>
+          <li class="stage" style="--from:.72;--to:1;--py:45%"><span class="stage__bar" aria-hidden="true"><i></i></span><span class="stage__img" aria-hidden="true"></span><h3 class="stage__title">Technical service &amp; training</h3><p class="stage__desc">On-site support, operator training and ongoing maintenance.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" data-nav="dark" aria-labelledby="quality-title">
+    <div class="cta__bg" aria-hidden="true"><img src="/assets/img/about-close.jpg" alt="" loading="lazy"></div>
+    <div class="container">
+      <h2 class="cta__title" id="quality-title" data-split>Quality in every connection.</h2>
+      <p class="cta__lead" data-reveal>Careful component selection, installation checks and commissioning support help build confidence in every system.</p>
+      <div class="cta__actions" data-reveal>
+        <a class="btn btn--primary" href="/contact">Contact us</a>
+        <a class="btn btn--ghost" href="/systems">Explore our systems <img src="/assets/icons/arrow-up-right-white.svg" alt=""></a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,0 +1,75 @@
+/* ---- contact ---- */
+/* Contact — Figma "06 Contact": 576 info column, 864 photo column with the enquiry card on top */
+.ct-hero { display: grid; grid-template-columns: 40fr 60fr; min-height: 755px; padding-top: calc(var(--nav-h) + var(--nav-top) + 24px); }
+.ct-hero__info { padding: 42px 40px 48px max(40px, env(safe-area-inset-left, 0px)); }
+.ct-intro__title { color: var(--c-navy); }
+.ct-intro__lead { max-width: 474px; margin-top: 21px; color: var(--c-body); }
+.ct-info { margin-top: 20px; }
+.ct-info__item { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 17px; padding: 28px 0 0 22px; color: var(--c-body); }
+.ct-info__icon { margin-top: 3px; }
+.ct-info__title { font: 700 24px/30px var(--f-body); color: var(--c-body); }
+.ct-info__split { display: grid; grid-template-columns: 204px 1fr; }
+.ct-info__split p { display: flex; flex-direction: column; }
+.ct-info__split strong { font-size: 14px; line-height: 22px; }
+.ct-info a { color: inherit; text-underline-offset: 2px; }
+.ct-info__split a { text-decoration: none; }
+.ct-info__mails { display: flex; flex-direction: column; }
+.ct-info__address { display: flex; flex-direction: column; max-width: 381px; }
+.ct-info__address + .ct-info__address { margin-top: 26px; }
+
+.ct-hero__media { position: relative; display: grid; place-items: center; padding: 100px 64px; background: #182330; overflow: hidden; }
+.ct-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.anim-ready .ct-hero__img { animation: nx-settle 2.2s var(--ease) both; }
+.enquiry { position: relative; width: min(659px, 100%); padding: 40px; border-radius: 9px; background: var(--c-white); box-shadow: 0 24px 60px rgba(15, 20, 26, .22); }
+.anim-ready .enquiry { animation: rise .9s var(--ease) .2s both; }
+.enquiry__title { font: 700 24px/30px var(--f-body); color: #1e2d35; }
+.enquiry__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; margin-top: 24px; }
+.field { display: flex; flex-direction: column; }
+.field--wide { grid-column: 1 / -1; }
+.field__label { font: 700 16px/20px var(--f-body); color: #1e2d35; }
+.field__req { color: #ba410b; }
+.field__input { width: 100%; height: 52px; padding: 0 15px; border: 1px solid #d5dde2; border-radius: 4px; background: var(--c-white); font: 16px/20px var(--f-body); color: #1e2d35; transition: border-color .2s ease, box-shadow .2s ease; }
+.field__input::placeholder { color: #757575; }
+.field__input:hover { border-color: #b9c4cb; }
+.field__input:focus { outline: none; border-color: var(--c-orange); box-shadow: 0 0 0 3px rgba(255, 158, 22, .2); }
+.field__input[aria-invalid="true"] { border-color: #ba410b; }
+.field__select { appearance: none; padding-right: 44px; background: var(--c-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='M12 13.17l4.95-4.95 1.41 1.41L12 16 5.64 9.63l1.41-1.41z' fill='%231E2D35'/%3E%3C/svg%3E") no-repeat right 14px center; cursor: pointer; }
+.field__textarea { height: 122px; padding-block: 13px; resize: vertical; }
+.field__error { margin-top: 6px; font-size: 14px; line-height: 18px; color: #ba410b; }
+.enquiry__submit { margin-top: 24px; }
+.enquiry__submit:active { scale: .98; }
+.enquiry__status { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--c-body); }
+.enquiry__status:empty { display: none; }
+
+.ct-links { padding-block: 80px; }
+.ct-links__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.link-card { display: flex; flex-direction: column; padding: 31px; border: 1px solid #dce1e4; border-radius: var(--radius); background: var(--c-white); transition: border-color .3s ease, box-shadow .4s var(--ease); }
+.link-card:hover { border-color: #c9d2d8; box-shadow: 0 14px 32px rgba(9, 40, 75, .08); }
+.link-card__icon { width: 32px; height: 32px; transition: transform .35s cubic-bezier(.2, .9, .3, 1.25); }
+.link-card:hover .link-card__icon { transform: rotate(-8deg) scale(1.08); }
+.link-card__title { margin-top: 23px; font: 500 24px/1.2 var(--f-display); color: #1e2d35; }
+.link-card__desc { margin-top: 12px; color: #637079; }
+.link-card__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; }
+.ct-link { display: inline-flex; align-items: center; gap: 8px; color: #e48616; text-decoration: none; }
+.ct-link img { width: 20px; height: 20px; }
+
+@media (max-width: 1023px) {
+  .ct-hero { grid-template-columns: 1fr; }
+  .ct-hero__info { padding: 40px max(var(--gutter), env(safe-area-inset-right, 0px)) 40px max(var(--gutter), env(safe-area-inset-left, 0px)); }
+  .ct-hero__media { padding: 64px var(--gutter); }
+  .ct-links__grid { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 767px) {
+  .ct-info__item { padding-left: 0; }
+  .ct-info__split { grid-template-columns: 1fr; gap: 12px; }
+  .ct-hero__media { padding: 40px 12px; }
+  .enquiry { padding: 24px; }
+  .enquiry__fields { grid-template-columns: 1fr; }
+  .ct-links { padding-block: 56px; }
+}
+
+/* Enquiry form: send states and the spam trap */
+.enquiry__status a { color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-orange); text-underline-offset: 3px; }
+.enquiry__status--ok { color: #1d7a3e; font-weight: 700; }
+.enquiry__submit[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.enquiry__trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

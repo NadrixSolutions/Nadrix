@@ -2,6 +2,7 @@
 .claude/
 .mcp.json
 design-options/
+.temp nadrix redesign/
 
 # System files
 Thumbs.db
@@ -12,7 +13,6 @@ desktop.ini
 node_modules/
 dist/
 .astro/
-.vercel/
 studio/node_modules/
 studio/dist/
 studio/.sanity/
@@ -22,3 +22,6 @@ studio/.sanity/
 .env.*
 !.env.example
 studio/seed/seed.ndjson
+.wrangler/
+.dev.vars*
+!.dev.vars.example
