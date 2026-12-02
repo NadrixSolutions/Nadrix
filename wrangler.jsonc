@@ -6,6 +6,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nadrix",
   "compatibility_date": "2026-11-23",
+  // ENQUIRY_* variables are managed in the dashboard (Settings → Variables and Secrets);
+  // without this, each deploy would delete them because they aren't listed here.
+  "keep_vars": true,
   "assets": {
     "binding": "ASSETS",
     // /about serves about.html; /about.html and /about/ redirect to /about
