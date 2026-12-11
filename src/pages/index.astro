@@ -103,7 +103,7 @@ const bannerNote = (e: SiteEvent) =>
         <p class="lead" data-reveal>From individual lubrication points to complete installations, we select and engineer solutions around your equipment, lubricant requirements and operating conditions.</p>
       </div>
       <div class="sys-grid" data-reveal-group>
-        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+        <a class="sys-tile sys-tile--wide" href="/systems" data-cursor="view" data-reveal>
           <img class="sys-tile__img" src="/assets/img/system-centralized.jpg" alt="" style="object-position:58% 50%" loading="lazy">
           <span class="sys-tile__body"><span class="sys-tile__title">Centralized Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Deliver the right amount of lubricant to multiple points from one central source, reducing manual maintenance and keeping machinery running smoothly.</span></span></span>
         </a>
@@ -126,6 +126,10 @@ const bannerNote = (e: SiteEvent) =>
         <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
           <img class="sys-tile__img" src="/assets/img/system-progressive.jpg" alt="" style="object-position:50% 50%" loading="lazy">
           <span class="sys-tile__body"><span class="sys-tile__title">Progressive Distributor Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Distribute measured lubricant in a defined sequence, ensuring each connected point receives its share for consistent, controlled machine lubrication.</span></span></span>
+        </a>
+        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+          <img class="sys-tile__img" src="/assets/img/system-dual-line.jpg" alt="" style="object-position:22% 50%" loading="lazy">
+          <span class="sys-tile__body"><span class="sys-tile__title">Dual Line Lubrication System</span><span class="sys-tile__more"><span class="sys-tile__desc">A centralized high-pressure system that delivers metered oil or grease to many lubrication points across large machinery using two alternating main supply lines.</span></span></span>
         </a>
       </div>
     </div>
@@ -210,8 +214,7 @@ const bannerNote = (e: SiteEvent) =>
       <div class="certs" data-reveal>
         <p class="certs__title">Our certifications</p>
         <div class="certs__logos">
-          <img class="certs__iso" src="/assets/img/cert-iso.jpg" alt="ISO 9001:2015 certified" loading="lazy">
-          <img class="certs__nsf" src="/assets/img/cert-nsf.jpg" alt="NSF, ISO 21469 certified" loading="lazy">
+          <a class="certs__link" href="/assets/docs/nadrix-iso-9001-2015-certificate.pdf" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="View PDF"><img class="certs__iso" src="/assets/img/cert-iso.jpg" alt="ISO 9001:2015 certified. View the certificate (PDF, opens in a new tab)" loading="lazy"></a>
         </div>
       </div>
     </div>

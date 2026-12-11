@@ -53,3 +53,6 @@
   .ind-row__tag { font-size: 16px; }
   .ind-row__media { aspect-ratio: 4 / 3; }
 }
+
+/* A partner without a website: shown like the partner buttons, but not a link */
+.ind-row__partner { cursor: default; pointer-events: none; }

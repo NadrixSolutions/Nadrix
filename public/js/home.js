@@ -167,15 +167,18 @@
 
   /* ---------- Industries: list and photo ---------- */
   (() => {
+    // Names and order follow the home-page industries list in the design feedback (Dec 2026)
     const IND = [
-      { name: 'Cement industry', img: 'industry-cement.jpg', id: 'ind-cement', desc: 'Lubrication solutions for bearings, gears and conveyors, selected around the operating demands of cement production.', uses: ['Kilns', 'Mills', 'Material handling'], partners: 'Woerner' },
-      { name: 'Automotive industry', img: 'industry-automotive.jpg', id: 'ind-automotive', desc: 'Customised lubrication systems for manufacturing equipment and moving components across automotive production.', uses: ['Presses', 'Assembly lines', 'Conveyors'], partners: 'Intza, Woerner' },
-      { name: 'Steel mills', img: 'ind-steel-in.jpg', id: 'ind-steel', desc: 'Distribution systems for rolling mills and steel plant machinery, including combined dual-line and progressive configurations.', uses: ['Stamping', 'Forming', 'Forging'], partners: 'Intza' },
-      { name: 'Paper machines', img: 'industry-paper.jpg', id: 'ind-paper', desc: 'Oil and grease lubrication systems tailored to paper-machine components and continuous production requirements.', uses: ['Wet sections', 'Dryers', 'Gearboxes'], partners: 'Woerner' },
-      { name: 'Wind – Power & Railways', img: 'industry-wind-railways.jpg', id: 'ind-wind', desc: 'Lubrication solutions for wind turbines and railway systems, helping reduce friction, minimise wear and support reliable operation.', uses: ['Wind energy', 'Power generation', 'Rotating equipment'], partners: 'Woerner' },
-      { name: 'Mining industry', img: 'industry-mining.jpg', id: 'ind-mining', desc: 'Specific lubrication for mining equipment, with systems selected around demanding operating conditions.', uses: ['Heavy equipment', 'Bearings', 'Conveyors'], partners: 'Intza' },
-      { name: 'Material handling', img: 'ind-material-handling-racks.jpg', id: 'ind-material-handling', desc: 'Single-line and oil-air lubrication solutions for machine components, including high-speed spindle bearings.', uses: ['CNC machines', 'Guides', 'Cutting tools'], partners: 'Intza, Woerner' },
-      { name: 'Hydraulic presses', img: 'industry-hydraulic-presses.jpg', id: 'ind-hydraulic-presses', desc: 'Lubrication solutions for hydraulic presses, helping reduce friction and wear for smooth, reliable operation.', uses: ['Metal forming', 'Stamping', 'Deep drawing', 'Forging'], partners: 'Intza' },
+      { name: 'Cement industry', img: 'industry-cement.jpg', id: 'ind-cement', desc: 'Lubrication solutions for bearings, gears and conveyors, selected around the operating demands of cement production.' },
+      { name: 'Automotive industry', img: 'industry-automotive.jpg', id: 'ind-automotive', desc: 'Customised lubrication systems for manufacturing equipment and moving components across automotive production.' },
+      { name: 'Steel mills', img: 'ind-steel-in.jpg', id: 'ind-steel', desc: 'Distribution systems for rolling mills and steel plant machinery, including combined dual-line and progressive configurations.' },
+      { name: 'Paper machines', img: 'industry-paper.jpg', id: 'ind-paper', desc: 'Oil and grease lubrication systems tailored to paper-machine components and continuous production requirements.' },
+      { name: 'Wind – power & railways', img: 'industry-wind-railways.jpg', id: 'ind-wind', desc: 'Lubrication solutions for wind turbines and railway systems, helping reduce friction, minimise wear and support reliable operation.' },
+      { name: 'Mining industry', img: 'industry-mining.jpg', id: 'ind-mining', desc: 'Specific lubrication for mining equipment, with systems selected around demanding operating conditions.' },
+      { name: 'Material handling', img: 'ind-material-handling-racks.jpg', id: 'ind-material-handling', desc: 'Single-line and oil-air lubrication solutions for machine components, including high-speed spindle bearings.' },
+      { name: 'Hydraulic presses', img: 'industry-hydraulic-presses.jpg', id: 'ind-hydraulic-presses', desc: 'Lubrication solutions for hydraulic presses, helping reduce friction and wear for smooth, reliable operation.' },
+      { name: 'Waste treatment & Chemical industries', img: 'ind-chemical.jpg', id: 'ind-chemical', desc: 'Lubrication systems for pumps, mixers, conveyors and process equipment in waste treatment and chemical plants, built for continuous, demanding duty.' },
+      { name: 'Wire and cables', img: 'ind-wire-cables.jpg', id: 'ind-wire-cables', desc: 'Reliable lubrication for drawing, stranding and extrusion machinery, keeping high-speed wire and cable production running smoothly.' },
     ];
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const list = document.getElementById('plat-list');
@@ -210,20 +213,16 @@
 
   /* ---------- Clients: two rows drifting in opposite directions ---------- */
   (() => {
+    // Logos from the design feedback (Figma "Home final"), each exported at the tile's 2× size
     const clients = [
-      ['client-01.png', 'UltraTech Cement', 0, 0, 100, 100, 'cover'], ['client-02.png', 'JSW', 0, 0, 100, 100, 'cover'],
-      ['client-03.png', 'Jindal Steel', 0, 0, 100, 100, 'cover'], ['client-04.png', 'ACC', 9, 13, 82, 74.5, 'fill'],
-      ['client-05.png', 'Mahindra', 6.7, -8.6, 87, 117.2, 'cover'], ['client-06.png', 'Magna', .2, 22.3, 99.7, 55.8, 'cover'],
-      ['client-07.png', 'Tata', 15, -.5, 74.3, 100.5, 'cover'], ['client-08.jpg', 'Shree Cement Limited', 15.5, 14.6, 68.5, 71.4, 'fill'],
-      ['client-09.png', 'West Coast Paper Mills Ltd.', 0, 34.3, 99.7, 32.1, 'cover'], ['client-10.jpg', 'Century', -68.1, -80.8, 176.7, 261.8, 'cover'],
-      ['client-11.png', 'SAIL', 0, 0, 100, 100, 'cover'], ['client-12.jpg', 'ISGEC', 18.1, 9.5, 64.7, 82.2, 'cover'],
-      ['client-13.jpg', 'Hindalco', 0, 0, 100, 100, 'cover'], ['client-14.png', 'Jaypee Group', 14.6, -.2, 70.3, 96.3, 'cover'],
-      ['client-15.png', 'TNPL', 9.4, 13.3, 78.1, 72.6, 'cover'], ['client-16.jpg', 'Larsen & Toubro', 0, 0, 100, 100, 'cover'],
-      ['client-17.jpg', 'MHPS', .2, 15.7, 99.8, 68.5, 'cover'], ['client-18.png', 'Essar', 8.1, -.2, 83.3, 73.7, 'fill'],
-      ['client-19.jpg', 'Chettinad Cement', 0, 0, 100, 100, 'cover'], ['client-20.jpg', 'KHD Humboldt Wedag', 0, 0, 100, 100, 'cover'],
-      ['client-21.jpg', 'Client logo', 29.1, 0, 41.7, 100, 'cover'],
+      ['01-ultratech.png', 'UltraTech Cement'], ['02-jsw.png', 'JSW'], ['03-jindal-steel.png', 'Jindal Steel'],
+      ['04-adani.png', 'Adani'], ['05-mahindra.png', 'Mahindra'], ['06-magna.png', 'Magna'], ['07-tata.png', 'Tata'],
+      ['08-shree-cement.png', 'Shree Cement Limited'], ['09-west-coast-paper.png', 'West Coast Paper Mills Ltd.'], ['10-itc.png', 'ITC'],
+      ['11-isgec.png', 'ISGEC'], ['12-sail.png', 'SAIL'], ['13-hindalco.png', 'Hindalco'], ['14-jaypee.png', 'Jaypee Group'],
+      ['15-tnpl.png', 'TNPL'], ['16-larsen-toubro.png', 'Larsen & Toubro'], ['17-mhps.png', 'MHPS'], ['18-amns-india.png', 'AM/NS India'],
+      ['19-chettinad.png', 'Chettinad Cement'], ['20-khd-humboldt-wedag.png', 'KHD Humboldt Wedag'], ['21-india-cements.png', 'India Cements'],
     ];
-    const tile = ([f, alt, x, y, w, h, fit], dup) => `<div class="client"${dup ? ' aria-hidden="true"' : ''}><img src="/assets/img/${f}" alt="${dup ? '' : alt.replace(/&/g, '&amp;')}" loading="lazy" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;object-fit:${fit}"></div>`;
+    const tile = ([f, alt], dup) => `<div class="client"${dup ? ' aria-hidden="true"' : ''}><img src="/assets/img/clients/${f}" alt="${dup ? '' : alt.replace(/&/g, '&amp;')}" loading="lazy" style="inset:0;width:100%;height:100%;object-fit:contain"></div>`;
     const rows = [clients.slice(0, 11), clients.slice(11)];
     document.getElementById('clients-marquee').innerHTML = rows.map((r, i) =>
       `<div class="marquee__row${i ? ' marquee__row--rev' : ''}" style="--t:${i ? 62 : 70}s">${r.map(c => tile(c)).join('')}${r.map(c => tile(c, true)).join('')}</div>`).join('');
