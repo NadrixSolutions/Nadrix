@@ -21,7 +21,11 @@ interface Props {
 }
 
 const { title, description, page, current, ogImage, ogType = 'website' } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// Pages are built as about.html, index.html (build.format 'file') but served at /about and /, and
+// the .html addresses redirect there. Canonical links must name the served address.
+const isNotFound = /^\/404(\.html)?$/.test(Astro.url.pathname);
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '$1') || '/';
+const canonical = Astro.site && !isNotFound ? new URL(cleanPath, Astro.site).href : undefined;
 const ogImageUrl = ogImage && Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 ---
 <!doctype html>
@@ -32,6 +36,7 @@ const ogImageUrl = ogImage && Astro.site ? new URL(ogImage, Astro.site).href : o
   <title>{title}</title>
   <meta name="description" content={description}>
   {canonical && <link rel="canonical" href={canonical}>}
+  {isNotFound && <meta name="robots" content="noindex">}
   <meta property="og:type" content={ogType}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
