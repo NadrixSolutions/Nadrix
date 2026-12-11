@@ -1,11 +1,17 @@
 // POST /api/enquiry — sends the contact-page enquiry to the chosen team via Resend.
-// Runs in the Cloudflare Worker; everything else on the site is static. RESEND_API_KEY is a Worker
-// secret and the ENQUIRY_* values are Worker variables (Cloudflare dashboard → the Worker → Settings).
-import type { APIRoute } from 'astro';
-import { env as workerEnv } from 'cloudflare:workers';
-import { Resend } from 'resend';
+// A Cloudflare Pages Function: everything else on the site is static files. RESEND_API_KEY (a
+// secret) and the ENQUIRY_* variables are set in the Pages project → Settings → Variables and Secrets.
 
-export const prerender = false;
+interface Env {
+  RESEND_API_KEY?: string;
+  ENQUIRY_FROM?: string;
+  ENQUIRY_TO_SALES?: string;
+  ENQUIRY_TO_TECHNICAL?: string;
+}
+interface Context {
+  request: Request;
+  env: Env;
+}
 
 const TEAMS = {
   sales: { label: 'Sales team: new requirement', env: 'ENQUIRY_TO_SALES', fallback: 'sales@nadrixsolutions.com' },
@@ -22,12 +28,9 @@ const json = (status: number, body: Record<string, unknown>) =>
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-const env = (key: string): string | undefined => {
-  const value = (workerEnv as unknown as Record<string, unknown>)[key];
-  return typeof value === 'string' && value ? value : undefined;
-};
+export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
+  const setting = (key: keyof Env) => (typeof env[key] === 'string' && env[key] ? env[key] : undefined);
 
-export const POST: APIRoute = async ({ request }) => {
   let data: Record<string, unknown>;
   try {
     data = await request.json();
@@ -52,14 +55,14 @@ export const POST: APIRoute = async ({ request }) => {
   if (message.length < 5 || message.length > LIMITS.message) errors.push('message');
   if (errors.length) return json(422, { error: 'Please check the highlighted fields.', fields: errors });
 
-  const apiKey = env('RESEND_API_KEY');
-  const from = env('ENQUIRY_FROM');
+  const apiKey = setting('RESEND_API_KEY');
+  const from = setting('ENQUIRY_FROM');
   if (!apiKey || !from) {
     console.error('Enquiry not sent: RESEND_API_KEY or ENQUIRY_FROM is not set.');
     return json(503, { error: 'Email is not configured.' });
   }
 
-  const to = env(TEAMS[team].env) || TEAMS[team].fallback;
+  const to = setting(TEAMS[team].env) || TEAMS[team].fallback;
   const rows: [string, string][] = [
     ['Name', name],
     ['Email', email],
@@ -83,17 +86,21 @@ export const POST: APIRoute = async ({ request }) => {
     </div>`;
 
   try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from,
-      to,
-      replyTo: email,
-      subject: `Website enquiry from ${name.replace(/[\r\n]+/g, ' ')}`,
-      text,
-      html,
+    // Resend's REST API (https://resend.com/docs/api-reference/emails/send-email)
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        reply_to: email,
+        subject: `Website enquiry from ${name.replace(/[\r\n]+/g, ' ')}`,
+        text,
+        html,
+      }),
     });
-    if (error) {
-      console.error('Resend error:', error);
+    if (!res.ok) {
+      console.error('Resend error:', res.status, await res.text());
       return json(502, { error: 'We could not send your enquiry.' });
     }
   } catch (err) {
@@ -104,4 +111,5 @@ export const POST: APIRoute = async ({ request }) => {
   return json(200, { ok: true });
 };
 
-export const ALL: APIRoute = () => json(405, { error: 'Method not allowed.' });
+// Any other method on /api/enquiry
+export const onRequest = (): Response => json(405, { error: 'Method not allowed.' });

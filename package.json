@@ -5,18 +5,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro build && wrangler dev",
-    "deploy": "astro build && wrangler deploy",
-    "check": "astro check",
-    "cf-typegen": "wrangler types"
+    "preview": "astro build && wrangler pages dev dist",
+    "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
     "@portabletext/to-html": "^6.0.0",
     "@sanity/client": "^8.16.0",
     "@sanity/image-url": "^2.1.1",
-    "astro": "^7.4.12",
-    "resend": "^6.38.1"
+    "astro": "^7.4.12"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
