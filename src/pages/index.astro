@@ -8,24 +8,21 @@ const bannerNote = (e: SiteEvent) =>
   [e.name, formatDateRange(e.startDate, e.endDate), e.venue, e.stall && `Stall ${e.stall}`].filter(Boolean).join(' · ');
 ---
 <BaseLayout title="Nadrix Solutions — Custom Lubrication Systems" description="Custom lubrication systems designed around your machinery. Global technology and local engineering support, from system selection to ongoing service." page="home" current="home">
-  <!-- Hero: plant footage and headline -->
-  <section class="hero" id="hero" data-nav="dark" aria-labelledby="hero-title">
-    <div class="hero__media" aria-hidden="true">
-      <video class="hero__video" muted loop playsinline preload="auto" poster="/assets/img/hero-plant-poster.jpg">
-        <source src="/assets/video/hero-plant.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="container hero__inner">
-      <h1 class="hero__title" id="hero-title"><span>Your machinery.</span> <span>Our engineering.</span> <span>The right lubrication.</span></h1>
-      <div class="hero__row">
+  <!-- Hero: a machined slewing ring turns on the stage; the light follows the pointer -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero__stage">
+      <canvas class="hero__part" aria-hidden="true"></canvas>
+      <img class="hero__poster" alt="" aria-hidden="true" hidden>
+      <h1 class="hero__title" id="hero-title"><span>Your Machinery.</span> <span>Our Engineering.</span> <span>The Right Lubrication.</span></h1>
+      <div class="hero__foot">
         <p class="hero__lead">Custom lubrication systems designed around your machinery. Global technology and local engineering support, from system selection to ongoing service.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="/systems">Explore our systems</a>
-          <a class="btn btn--ghost" href="/contact">Talk to an engineer <img src="/assets/icons/arrow-up-right-white.svg" alt=""></a>
+          <a class="btn btn--outline" href="/contact#enquiry">Request company profile <img src="/assets/icons/arrow-up-right-ink.svg" alt=""></a>
         </div>
       </div>
+      <button class="hero__toggle" type="button" aria-pressed="false" aria-label="Pause animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M7 5.5v9l8-4.5-8-4.5Z" fill="currentColor"/></svg></button>
     </div>
-    <button class="hero__toggle" type="button" aria-pressed="false" aria-label="Pause background video"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M7 5.5v9l8-4.5-8-4.5Z" fill="currentColor"/></svg></button>
   </section>
 
   <!-- Partners: on the banner at first, the strip comes down into this section as you scroll -->
@@ -103,33 +100,33 @@ const bannerNote = (e: SiteEvent) =>
         <p class="lead" data-reveal>From individual lubrication points to complete installations, we select and engineer solutions around your equipment, lubricant requirements and operating conditions.</p>
       </div>
       <div class="sys-grid" data-reveal-group>
-        <a class="sys-tile sys-tile--wide" href="/systems" data-cursor="view" data-reveal>
+        <a class="sys-tile" href="/systems" data-reveal>
           <img class="sys-tile__img" src="/assets/img/system-centralized.jpg" alt="" style="object-position:58% 50%" loading="lazy">
           <span class="sys-tile__body"><span class="sys-tile__title">Centralized Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Deliver the right amount of lubricant to multiple points from one central source, reducing manual maintenance and keeping machinery running smoothly.</span></span></span>
         </a>
-        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+        <a class="sys-tile" href="/systems" data-reveal>
           <img class="sys-tile__img" src="/assets/img/system-oil-air.jpg" alt="" style="object-position:50% 40%" loading="lazy">
           <span class="sys-tile__body"><span class="sys-tile__title">Oil-Air Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Deliver precisely metered oil through a controlled air stream, supporting reliable lubrication for high-speed bearings &amp; spindles with minimal lubricant consumption.</span></span></span>
         </a>
-        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+        <a class="sys-tile" href="/systems" data-reveal>
           <img class="sys-tile__img" src="/assets/img/system-single-line.jpg" alt="" style="object-position:62% 58%" loading="lazy">
           <span class="sys-tile__body"><span class="sys-tile__title">Single Line Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Supply measured lubricant to multiple points through a single main line, offering a compact, adaptable solution for everyday machine lubrication.</span></span></span>
         </a>
-        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+        <a class="sys-tile" href="/systems" data-reveal>
           <img class="sys-tile__img" src="/assets/img/system-grease.jpg" alt="" style="object-position:40% 46%" loading="lazy">
           <span class="sys-tile__body"><span class="sys-tile__title">Grease Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Deliver grease directly to critical components at controlled intervals, helping reduce friction, wear and maintenance demands in heavy-duty machinery.</span></span></span>
         </a>
-        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+        <a class="sys-tile" href="/systems" data-reveal>
           <img class="sys-tile__img" src="/assets/img/system-oil-circulating.jpg" alt="" style="object-position:50% 60%" loading="lazy">
           <span class="sys-tile__body"><span class="sys-tile__title">Oil Circulating System</span><span class="sys-tile__more"><span class="sys-tile__desc">Continuously circulate, filter and cool lubricating oil to protect bearings and gears, remove heat and support reliable operation under demanding conditions.</span></span></span>
         </a>
-        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
+        <a class="sys-tile" href="/systems" data-reveal>
           <img class="sys-tile__img" src="/assets/img/system-progressive.jpg" alt="" style="object-position:50% 50%" loading="lazy">
           <span class="sys-tile__body"><span class="sys-tile__title">Progressive Distributor Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">Distribute measured lubricant in a defined sequence, ensuring each connected point receives its share for consistent, controlled machine lubrication.</span></span></span>
         </a>
-        <a class="sys-tile" href="/systems" data-cursor="view" data-reveal>
-          <img class="sys-tile__img" src="/assets/img/system-dual-line.jpg" alt="" style="object-position:22% 50%" loading="lazy">
-          <span class="sys-tile__body"><span class="sys-tile__title">Dual Line Lubrication System</span><span class="sys-tile__more"><span class="sys-tile__desc">A centralized high-pressure system that delivers metered oil or grease to many lubrication points across large machinery using two alternating main supply lines.</span></span></span>
+        <a class="sys-tile" href="/systems" data-reveal>
+          <img class="sys-tile__img" src="/assets/img/system-dual-line.jpg" alt="" style="object-position:50% 50%" loading="lazy">
+          <span class="sys-tile__body"><span class="sys-tile__title">Dual Line Lubrication Systems</span><span class="sys-tile__more"><span class="sys-tile__desc">A centralized high-pressure system that delivers metered oil or grease to many lubrication points across large machinery using two alternating main supply lines.</span></span></span>
         </a>
       </div>
     </div>
@@ -187,17 +184,8 @@ const bannerNote = (e: SiteEvent) =>
       <div class="sec-head sec-head--center">
         <h2 class="display plat__title" id="industries-title" data-split>Lubrication solutions<br>built around your industry.</h2>
       </div>
-      <div class="plat__body">
-        <div class="plat__list-wrap" data-reveal>
-          <ul class="plat__list" id="plat-list"></ul>
-          <a class="btn btn--ghost plat__cta" href="/industries">Explore all industries <img src="/assets/icons/arrow-up-right-white.svg" alt=""></a>
-        </div>
-        <a class="plat__media" id="plat-media" href="/industries" data-cursor="view" data-reveal>
-          <img class="plat__img is-on" src="/assets/img/industry-cement.jpg" alt="">
-          <img class="plat__img" src="/assets/img/industry-cement.jpg" alt="">
-          <span class="plat__caption" aria-hidden="true">Lubrication solutions for bearings, gears and conveyors, selected around the operating demands of cement production.</span>
-        </a>
-      </div>
+      <div class="ind-acc-wrap" data-reveal><ul class="ind-acc" id="ind-acc"></ul></div>
+      <div class="ind-acc__cta" data-reveal><a class="btn btn--ghost" href="/industries">Explore all industries <img src="/assets/icons/arrow-up-right-white.svg" alt=""></a></div>
     </div>
   </section>
 
@@ -206,7 +194,7 @@ const bannerNote = (e: SiteEvent) =>
     <div class="container">
       <div class="sec-head sec-head--center">
         <h2 class="display" id="clients-title" data-split>Our Clients</h2>
-        <p class="lead" data-reveal>Plants across cement, steel, automotive, paper and power rely on Nadrix lubrication systems.</p>
+        <p class="lead" data-reveal>Plants across cement, steel, automotive, paper, power and chemicals rely on Nadrix lubrication systems.</p>
       </div>
     </div>
     <div class="marquee" id="clients-marquee" data-reveal></div>
@@ -214,7 +202,8 @@ const bannerNote = (e: SiteEvent) =>
       <div class="certs" data-reveal>
         <p class="certs__title">Our certifications</p>
         <div class="certs__logos">
-          <a class="certs__link" href="/assets/docs/nadrix-iso-9001-2015-certificate.pdf" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="View PDF"><img class="certs__iso" src="/assets/img/cert-iso.jpg" alt="ISO 9001:2015 certified. View the certificate (PDF, opens in a new tab)" loading="lazy"></a>
+          <a class="certs__link cert-link" href="/assets/docs/nadrix-iso-9001-2015-certificate.pdf" target="_blank" rel="noopener"><img class="certs__iso" src="/assets/img/cert-iso.jpg" alt="ISO 9001:2015 certified" loading="lazy"><svg class="cert-link__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6.5 5H15v8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (view the certificate, PDF, opens in a new tab)</span></a>
+          <img class="certs__nsf" src="/assets/img/cert-nsf.jpg" alt="NSF, ISO 21469 certified" loading="lazy">
         </div>
       </div>
     </div>

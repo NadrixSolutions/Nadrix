@@ -82,7 +82,7 @@
       const [a, b] = spans[active];
       frame.style.setProperty('--p', p.toFixed(4));
       frame.style.setProperty('--a', a); frame.style.setProperty('--b', b);
-      stages.forEach((s, i) => { s.classList.toggle('is-active', i === active); s.style.setProperty('--f', clamp((p - spans[i][0]) / (spans[i][1] - spans[i][0]), 0, 1).toFixed(3)); });
+      stages.forEach((s, i) => { s.classList.toggle('is-active', i === active); s.classList.toggle('is-done', i < active); s.style.setProperty('--f', clamp((p - spans[i][0]) / (spans[i][1] - spans[i][0]), 0, 1).toFixed(3)); });
       raf = Math.abs(target - cur) > .0005 ? requestAnimationFrame(paint) : 0;
     };
     onScrollFrame(vh => {

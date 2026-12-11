@@ -1,6 +1,6 @@
 /* ---- contact ---- */
 /* Contact — Figma "06 Contact": 576 info column, 864 photo column with the enquiry card on top */
-.ct-hero { display: grid; grid-template-columns: 40fr 60fr; min-height: 755px; padding-top: calc(var(--nav-h) + var(--nav-top) + 24px); }
+.ct-hero { display: grid; grid-template-columns: 40fr 60fr; width: min(100% - 48px, 1392px); min-height: 755px; margin-inline: auto; padding-top: calc(var(--nav-h) + var(--nav-top) + 18px); }
 .ct-hero__info { padding: 42px 40px 48px max(40px, env(safe-area-inset-left, 0px)); }
 .ct-intro__title { color: var(--c-navy); }
 .ct-intro__lead { max-width: 474px; margin-top: 21px; color: var(--c-body); }
@@ -13,11 +13,17 @@
 .ct-info__split strong { font-size: 14px; line-height: 22px; }
 .ct-info a { color: inherit; text-underline-offset: 2px; }
 .ct-info__split a { text-decoration: none; }
-.ct-info__mails { display: flex; flex-direction: column; }
+.ct-info__mails { display: flex; flex-direction: column; gap: 4px; }
+.ct-info__mails a { width: fit-content; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(58, 58, 58, .55); text-underline-offset: 3px; transition: color .2s ease, text-decoration-color .2s ease; }
+.ct-info__mails a:hover { color: var(--c-ink-800); text-decoration-color: var(--c-orange); }
+.ct-map { text-decoration: none; transition: color .2s ease; }
+.ct-map img { display: inline-block; width: 16px; height: 16px; vertical-align: -2px; transition: transform .3s var(--ease); }
+.ct-map:hover { color: var(--c-ink-800); }
+.ct-map:hover img { transform: translate(2px, -2px); }
 .ct-info__address { display: flex; flex-direction: column; max-width: 381px; }
 .ct-info__address + .ct-info__address { margin-top: 26px; }
 
-.ct-hero__media { position: relative; display: grid; place-items: center; padding: 100px 64px; background: #182330; overflow: hidden; }
+.ct-hero__media { --r: 20px; position: relative; display: grid; place-items: center; padding: 100px 64px; border-radius: var(--r); clip-path: inset(0 round var(--r)); background: #182330; overflow: hidden; isolation: isolate; }
 .ct-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .anim-ready .ct-hero__img { animation: nx-settle 2.2s var(--ease) both; }
 .enquiry { position: relative; width: min(659px, 100%); padding: 40px; border-radius: 9px; background: var(--c-white); box-shadow: 0 24px 60px rgba(15, 20, 26, .22); }
@@ -54,8 +60,9 @@
 .ct-link img { width: 20px; height: 20px; }
 
 @media (max-width: 1023px) {
-  .ct-hero { grid-template-columns: 1fr; }
+  .ct-hero { grid-template-columns: 1fr; width: 100%; }
   .ct-hero__info { padding: 40px max(var(--gutter), env(safe-area-inset-right, 0px)) 40px max(var(--gutter), env(safe-area-inset-left, 0px)); }
+  .ct-hero__media { margin-inline: 24px; }
   .ct-hero__media { padding: 64px var(--gutter); }
   .ct-links__grid { grid-template-columns: 1fr; gap: 16px; }
 }
@@ -66,6 +73,9 @@
   .enquiry { padding: 24px; }
   .enquiry__fields { grid-template-columns: 1fr; }
   .ct-links { padding-block: 56px; }
+}
+@media (max-width: 767px) {
+  .ct-hero__media { --r: 14px; margin-inline: 12px; }
 }
 
 /* Enquiry form: send states and the spam trap */
