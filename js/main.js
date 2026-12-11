@@ -1,6 +1,20 @@
 (function () {
   'use strict';
 
+  // Headers that change on scroll: the home header (tinted over the hero) and the About,
+  // Industries and Our systems header (no shadow at the top). Both become "navigation1"
+  // (white with a soft shadow) once the page scrolls or the mobile menu opens.
+  var overlayHeader = document.querySelector('.site-header--overlay, .site-header--plain');
+  var menuOpen = false;
+  var syncHeader = function () {
+    if (overlayHeader) overlayHeader.classList.toggle('is-solid', menuOpen || window.scrollY > 8);
+  };
+  if (overlayHeader) {
+    // Toggling one class is cheap, so update straight from the scroll event
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    syncHeader();
+  }
+
   // Mobile navigation
   var toggle = document.querySelector('.site-header__toggle');
   var nav = document.getElementById('site-nav');
@@ -9,6 +23,8 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       nav.classList.toggle('is-open', open);
+      menuOpen = open;
+      syncHeader();
     };
     toggle.addEventListener('click', function () {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');

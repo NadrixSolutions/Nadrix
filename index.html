@@ -12,8 +12,9 @@
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="site-header">
+  <!-- Header: sits over the hero with a light tint (Figma "Navigation" 584:452) and turns
+       solid white with a shadow once the page scrolls (Figma "navigation1" 584:426) -->
+  <header class="site-header site-header--overlay">
     <div class="site-header__inner">
       <a class="site-header__logo" href="#top" aria-label="Nadrix home">
         <img src="assets/images/logo-nadrix.png" alt="Nadrix" width="150" height="42">
@@ -267,6 +268,18 @@
             </div>
           </article>
 
+          <!-- Figma 608:448 — the photo already carries the card's dark shading -->
+          <article class="system-card">
+            <div class="system-card__media">
+              <img class="system-card__img system-card__img--cover" src="assets/images/system-dual-line.jpg" alt="">
+            </div>
+            <img class="system-card__icon system-card__icon--dual-line" src="assets/icons/system-dual-line.svg" alt="" width="60" height="60">
+            <div class="system-card__text">
+              <h3 class="system-card__title">Dual Line<br>Lubrication System</h3>
+              <p class="system-card__desc">A centralized high-pressure system that delivers metered oil or grease to many lubrication points across large machinery using two alternating main supply lines.</p>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
@@ -283,7 +296,7 @@
               </div>
             </div>
             <div class="step__body">
-              <span class="step__label">01 PLAN</span>
+              <span class="step__label">01 Plan</span>
               <p class="step__desc">Every lubrication solution starts with understanding your equipment. We review the lubrication points, operating conditions and maintenance requirements to identify what your machinery needs. This helps us define a clear approach to system selection, layout and lubricant delivery.</p>
             </div>
             <h3 class="step__title">Understand the application</h3>
@@ -295,7 +308,7 @@
               </div>
             </div>
             <div class="step__body">
-              <span class="step__label">02 DESIGN</span>
+              <span class="step__label">02 Design</span>
               <p class="step__desc">We turn your requirements into a complete lubrication system. Our team develops the layout and selects pumps, distributors, controls and monitoring components suited to your application. Each design considers how the system will integrate with your machinery and how your team will access it for maintenance.</p>
             </div>
             <h3 class="step__title">Engineer the solution</h3>
@@ -307,7 +320,7 @@
               </div>
             </div>
             <div class="step__body">
-              <span class="step__label">03 INSTALL</span>
+              <span class="step__label">03 Install</span>
               <p class="step__desc">We help put your system into service with installation guidance, commissioning support and post-commissioning test-run assistance. Our team also provides customer training so your operators and maintenance personnel understand the system, its components and the checks needed during everyday operation.</p>
             </div>
             <h3 class="step__title step__title--plain">Bring it into operation</h3>
@@ -319,7 +332,7 @@
               </div>
             </div>
             <div class="step__body">
-              <span class="step__label">04 MAINTAIN</span>
+              <span class="step__label">04 Maintain</span>
               <p class="step__desc">Our support continues after installation. Through annual maintenance contracts and individual service visits, we help you care for your lubrication system throughout operation. When your equipment or requirements change, we also support the replacement of existing systems with solutions suited to your needs.</p>
             </div>
             <h3 class="step__title">Keep performance moving</h3>
@@ -328,13 +341,19 @@
       </div>
     </section>
 
-    <!-- Industries -->
+    <!-- Industries (Figma "Frame 283" 584:388): title on white, then a full-width photo
+         panel with the tabs on the left and the caption at the bottom right -->
     <section class="industries" id="industries">
-      <div class="container industries__inner">
-        <h2 class="heading heading--48 industries__title">Lubrication solutions<br>built around your industry.</h2>
-        <div class="industries__body">
-          <div class="industries__tabs" role="tablist" aria-label="Industries" aria-orientation="vertical">
-            <!-- data-title / data-desc / data-image fill the panel when a tab is selected -->
+      <div class="container industries__head">
+        <h2 class="heading heading--48 heading--ink industries__title">Lubrication solutions built<br>around your industry.</h2>
+      </div>
+      <div class="industries__body">
+        <div class="industries__media" aria-hidden="true">
+          <img class="industries__img" src="assets/images/industry-cement.jpg" alt="">
+          <span class="industries__shade"></span>
+        </div>
+        <div class="industries__tabs" role="tablist" aria-label="Industries" aria-orientation="vertical">
+          <!-- data-title / data-desc / data-image fill the panel when a tab is selected -->
             <button class="industries__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="industry-panel"
               data-title="Cement industry"
               data-desc="Lubrication solutions for bearings, gears and conveyors, selected around the operating demands of cement production."
@@ -344,39 +363,42 @@
               data-desc="Customised lubrication systems for manufacturing equipment and moving components across automotive production."
               data-image="assets/images/industry-automotive.jpg">Automotive<span class="industries__tab-suffix"> industry</span></button>
             <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-              data-title="Steel Mills"
+              data-title="Steel mills"
               data-desc="Distribution systems for rolling mills and steel plant machinery, including combined dual-line and progressive configurations."
               data-image="assets/images/industry-steel.jpg">Steel mills</button>
             <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-              data-title="Paper Mills"
+              data-title="Paper machines"
               data-desc="Oil and grease lubrication systems tailored to paper-machine components and continuous production requirements."
               data-image="assets/images/industry-paper.jpg">Paper machines</button>
             <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-              data-title="Wind – Power &amp; Railways"
+              data-title="Wind – power &amp; railways"
               data-desc="Lubrication solutions for wind turbines and railway systems, helping reduce friction, minimise wear and support reliable operation."
-              data-image="assets/images/industry-wind-railways.jpg">Wind – Power &amp; Railways</button>
+              data-image="assets/images/industry-wind-railways.jpg">Wind – power &amp; railways</button>
             <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-              data-title="Mining Industry"
+              data-title="Mining industry"
               data-desc="Specific lubrication for mining equipment, with systems selected around demanding operating conditions."
-              data-image="assets/images/industry-mining.jpg">Mining Industry</button>
+              data-image="assets/images/industry-mining.jpg">Mining industry</button>
             <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-              data-title="Material Handling"
+              data-title="Material handling"
               data-desc="Single-line and oil-air lubrication solutions for machine components, including high-speed spindle bearings."
               data-image="assets/images/industry-material-handling.jpg">Material handling</button>
             <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
-              data-title="Hydraulic Presses"
+              data-title="Hydraulic presses"
               data-desc="Lubrication solutions for hydraulic presses, helping reduce friction and wear for smooth, reliable operation."
               data-image="assets/images/industry-hydraulic-presses.jpg">Hydraulic presses</button>
-          </div>
-          <div class="industries__panel" id="industry-panel" role="tabpanel">
-            <div class="industries__media">
-              <img class="industries__img" src="assets/images/industry-cement.jpg" alt="">
-              <span class="industries__shade"></span>
-            </div>
-            <div class="industries__caption">
-              <h3 class="industries__name">Cement industry</h3>
-              <p class="industries__desc">Lubrication solutions for bearings, gears and conveyors, selected around the operating demands of cement production.</p>
-            </div>
+            <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
+              data-title="Waste treatment &amp; Chemical industries"
+              data-desc="Lubrication systems for pumps, mixers, conveyors and process equipment in waste treatment and chemical plants, built for continuous, demanding duty."
+              data-image="assets/images/industry-chemical.jpg">Waste treatment &amp; Chemical industries</button>
+            <button class="industries__tab" type="button" role="tab" aria-selected="false" aria-controls="industry-panel" tabindex="-1"
+              data-title="Wire and cables"
+              data-desc="Reliable lubrication for drawing, stranding and extrusion machinery, keeping high-speed wire and cable production running smoothly."
+              data-image="assets/images/industry-wire-cables.jpg">Wire and cables</button>
+        </div>
+        <div class="industries__panel" id="industry-panel" role="tabpanel">
+          <div class="industries__caption">
+            <h3 class="industries__name">Cement industry</h3>
+            <p class="industries__desc">Lubrication solutions for bearings, gears and conveyors, selected around the operating demands of cement production.</p>
           </div>
         </div>
       </div>
@@ -387,37 +409,34 @@
       <div class="container clients__inner">
         <h2 class="heading heading--48 heading--ink clients__title">Our Clients</h2>
         <ul class="clients__grid">
-          <li class="client"><img class="client__logo client__logo--fill" src="assets/images/client-01.png" alt="UltraTech Cement"></li>
-          <li class="client"><span class="client__box"><img class="client__logo client__logo--cover" src="assets/images/client-02.png" alt="JSW"></span></li>
-          <li class="client"><span class="client__box"><img class="client__logo client__logo--cover" src="assets/images/client-03.png" alt="Jindal Steel"></span></li>
-          <li class="client"><span class="client__box"><img class="client__logo" style="--x:8.97%;--y:13.1%;--w:82.01%;--h:74.57%" src="assets/images/client-04.png" alt="ACC"></span></li>
-          <li class="client"><span class="client__box"><img class="client__logo" style="--x:6.75%;--y:-8.63%;--w:86.99%;--h:117.2%" src="assets/images/client-05.png" alt="Mahindra"></span></li>
-          <li class="client"><span class="client__box"><img class="client__logo" style="--x:0.2%;--y:22.33%;--w:99.71%;--h:55.89%" src="assets/images/client-06-magna.png" alt="Magna"></span></li>
-
-          <li class="client"><span class="client__box"><img class="client__logo" style="--x:15.02%;--y:-0.46%;--w:74.32%;--h:100.46%" src="assets/images/client-07.png" alt="Tata"></span></li>
-          <li class="client"><span class="client__box client__box--87"><img class="client__logo" style="--x:15.54%;--y:14.62%;--w:68.49%;--h:71.45%" src="assets/images/client-08.png" alt="Shree Cement Limited"></span></li>
-          <li class="client"><span class="client__box"><img class="client__logo" style="--x:-0.06%;--y:34.35%;--w:99.71%;--h:32.07%" src="assets/images/client-09.png" alt="West Coast Paper Mills Ltd."></span></li>
-          <li class="client"><span class="client__box client__box--87"><img class="client__logo" style="--x:-68.08%;--y:-80.88%;--w:176.71%;--h:261.99%" src="assets/images/client-10-itc-century.jpg" alt="Century"></span></li>
-          <li class="client"><span class="client__box"><img class="client__logo client__logo--cover" src="assets/images/client-11.png" alt="SAIL"></span></li>
-          <li class="client"><span class="client__box client__box--tilt"><img class="client__logo" style="--x:18.17%;--y:9.61%;--w:64.68%;--h:82.27%" src="assets/images/client-12.png" alt="ISGEC"></span></li>
-
-          <li class="client"><span class="client__box client__box--97"><img class="client__logo client__logo--cover" src="assets/images/client-13.jpg" alt="Hindalco"></span></li>
-          <li class="client"><span class="client__box client__box--wide"><img class="client__logo" style="--x:14.61%;--y:-0.19%;--w:70.32%;--h:96.31%" src="assets/images/client-14.png" alt="Jaypee Group"></span></li>
-          <li class="client"><span class="client__box client__box--wide"><img class="client__logo" style="--x:9.37%;--y:13.32%;--w:78.11%;--h:72.58%" src="assets/images/client-15.png" alt="TNPL"></span></li>
-          <li class="client"><span class="client__box client__box--wide client__box--97"><img class="client__logo client__logo--cover" src="assets/images/client-16.jpg" alt="Larsen &amp; Toubro"></span></li>
-          <li class="client"><span class="client__box"><img class="client__logo" style="--x:0.18%;--y:15.68%;--w:99.82%;--h:68.55%" src="assets/images/client-17.png" alt="MHPS"></span></li>
-          <li class="client"><span class="client__box client__box--wide"><img class="client__logo" style="--x:8.07%;--y:-0.21%;--w:83.29%;--h:73.74%" src="assets/images/client-18.png" alt="Essar"></span></li>
-
-          <li class="client"><span class="client__box"><img class="client__logo client__logo--cover" src="assets/images/client-19.jpg" alt="Chettinad Cement"></span></li>
-          <li class="client"><span class="client__box client__box--200"><img class="client__logo client__logo--cover" src="assets/images/client-20.png" alt="KHD Humboldt Wedag"></span></li>
-          <li class="client"><span class="client__box"><img class="client__logo" style="--x:29.13%;--y:0%;--w:41.75%;--h:100%" src="assets/images/client-21.png" alt="Client logo"></span></li>
+          <!-- Logos exported from Figma "Home final" (178:960), each already cropped as in the design -->
+          <li class="client"><img class="client__img" src="assets/images/clients/01-ultratech.png" alt="UltraTech Cement" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/02-jsw.png" alt="JSW" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/03-jindal-steel.png" alt="Jindal Steel" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/04-adani.png" alt="Adani" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/05-mahindra.png" alt="Mahindra" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/06-magna.png" alt="Magna" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/07-tata.png" alt="Tata" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/08-shree-cement.png" alt="Shree Cement Limited" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/09-west-coast-paper.png" alt="West Coast Paper Mills Ltd." loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/10-itc.png" alt="ITC" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/11-isgec.png" alt="ISGEC" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/12-sail.png" alt="SAIL" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/13-hindalco.png" alt="Hindalco" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/14-jaypee.png" alt="Jaypee Group" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/15-tnpl.png" alt="TNPL" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/16-larsen-toubro.png" alt="Larsen &amp; Toubro" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/17-mhps.png" alt="MHPS" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/18-amns-india.png" alt="AM/NS India" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/19-chettinad.png" alt="Chettinad Cement" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/20-khd-humboldt-wedag.png" alt="KHD Humboldt Wedag" loading="lazy"></li>
+          <li class="client"><img class="client__img" src="assets/images/clients/21-india-cements.png" alt="India Cements" loading="lazy"></li>
         </ul>
         <hr class="clients__rule">
         <div class="certs">
           <h3 class="certs__title">Our Certifications</h3>
           <div class="certs__logos">
-            <img class="certs__iso" src="assets/images/cert-1.png" alt="ISO 9001:2015 certified" width="78" height="78">
-            <span class="certs__nsf"><img src="assets/images/cert-2.png" alt="NSF — ISO 21469 certified"></span>
+            <a class="certs__link" href="assets/docs/nadrix-iso-9001-2015-certificate.pdf" target="_blank" rel="noopener" aria-label="View our ISO 9001:2015 certificate (PDF, opens in a new tab)"><img class="certs__iso" src="assets/images/cert-1.png" alt="ISO 9001:2015 certified" width="78" height="78"></a>
           </div>
         </div>
       </div>
@@ -429,7 +448,7 @@
         <img src="assets/images/cta-bg.png" alt="">
       </div>
       <div class="container cta__inner">
-        <h2 class="cta__title">Keep Your<br>Industry in Motion.</h2>
+        <h2 class="cta__title">Keep your industry<br>in motion.</h2>
         <p class="cta__lead">Whether you’re designing new equipment, upgrading an installation or replacing a system, bring your requirements to Nadrix.</p>
         <a class="btn btn--outline btn--cta" href="#" download>
           Download Company profile

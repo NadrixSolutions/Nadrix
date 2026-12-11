@@ -419,6 +419,7 @@ address { font-style: normal; }
 .system-card__icon--grease { left: 19px; top: 20px; }
 .system-card__icon--progressive { left: 21px; top: 23px; }
 .system-card__icon--oil-circulating { left: 34px; top: 26px; }
+.system-card__icon--dual-line { left: 14px; top: 15px; width: 60px; height: 60px; }
 .system-card__text {
   position: absolute;
   left: 24px;
@@ -571,32 +572,38 @@ address { font-style: normal; }
 /* ==========================================================================
    Industries
    ========================================================================== */
-.industries { background: var(--c-slate); }
-.industries__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 60px;
-  padding-block: var(--section-y);
-}
-.industries__title {
-  max-width: 800px;
-  color: var(--c-heading-light);
-  text-align: center;
-}
+/* Figma "Frame 283" (584:388): title on white, then a full-width photo panel with the
+   tabs on the left and the caption at the bottom right */
+.industries { padding-block: var(--section-y); background: var(--c-white); }
+.industries__head { margin-bottom: 40px; padding-left: calc(var(--gutter) + 16px); }
+.industries__title { color: var(--c-ink); }
 .industries__body {
+  position: relative;
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  gap: 16px;
-  width: 100%;
+  gap: 40px;
+  min-height: 850px;
+  padding: 80px var(--gutter);
+  overflow: hidden;
+  background: var(--c-slate);
+}
+.industries__media { position: absolute; inset: 0; overflow: hidden; }
+/* Slightly oversized so the photos' rounded corners never show at the panel edges */
+.industries__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.03); }
+.industries__shade {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(269.61deg, rgba(255, 255, 255, 0) 0%, rgba(7, 7, 7, .37) 48.94%, rgba(0, 0, 0, .38) 87.05%),
+    linear-gradient(0.46deg, rgba(0, 0, 0, .33) 17.74%, rgba(102, 102, 102, .33) 100%);
 }
 .industries__tabs {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 443px;
   padding-left: 43px;
   flex-shrink: 0;
 }
@@ -638,40 +645,11 @@ address { font-style: normal; }
 .industries__tab.is-active::before { background: var(--c-orange); }
 .industries__tab:focus-visible { outline: 2px solid var(--c-orange); outline-offset: -2px; }
 
-.industries__panel {
-  position: relative;
-  flex: 0 1 900px;
-  min-height: 550px;
-  border-radius: 7px;
-  overflow: hidden;
-  background: var(--c-black);
-}
-.industries__media { position: absolute; inset: 0; overflow: hidden; }
-.industries__img {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50% 0;
-  width: 108.67%; /* 978 / 900 */
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-}
-.industries__shade {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(0.108deg, rgba(0, 0, 0, .7) 0.167%, rgba(0, 0, 0, 0) 52.364%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, .32) 30.769%, rgba(0, 0, 0, .32) 71.154%);
-}
+.industries__panel { position: relative; z-index: 1; flex: 0 1 431px; align-self: flex-end; margin-right: 16px; }
 .industries__caption {
-  position: absolute;
-  left: 42.5px;
-  top: 326px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 440px;
   color: var(--c-white);
   font-weight: 700;
   line-height: normal;
@@ -697,31 +675,10 @@ address { font-style: normal; }
   gap: 24px;
   width: 100%;
 }
-/* Each cell mirrors the Figma grid cell (206.67 × 92.5) */
+/* Each cell mirrors the Figma grid cell (206.67 × 92.5); the logos are exported from Figma
+   already cropped, so they simply fit inside the cell */
 .client { position: relative; aspect-ratio: 206.67 / 92.5; }
-.client__box {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 99.68%;   /* 206 */
-  height: 92.97%;  /* 86 */
-  overflow: hidden;
-}
-.client__box--87 { height: 94.05%; }
-.client__box--97 { height: 104.86%; }
-.client__box--200 { width: 96.77%; height: 108.11%; }
-.client__box--wide { width: 100%; }
-.client__box--tilt { width: 100%; top: 0.67%; rotate: -0.35deg; }
-.client__logo {
-  position: absolute;
-  max-width: none;
-  left: var(--x, 0);
-  top: var(--y, 0);
-  width: var(--w, 100%);
-  height: var(--h, 100%);
-}
-.client__logo--cover,
-.client__logo--fill { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.client__img { width: 100%; height: 100%; object-fit: contain; object-position: left top; }
 
 .clients__rule {
   width: 100%;
@@ -746,9 +703,12 @@ address { font-style: normal; }
   color: var(--c-body);
 }
 .certs__logos { display: flex; align-items: center; gap: 52px; width: 205px; }
+.certs__logos { justify-content: flex-end; }
 .certs__iso { width: 78px; height: 78px; object-fit: cover; flex-shrink: 0; }
-.certs__nsf { position: relative; width: 75px; height: 78px; overflow: hidden; flex-shrink: 0; }
-.certs__nsf img { position: absolute; max-width: none; left: -70.36%; top: 0; width: 246.75%; height: 100%; }
+/* ISO badge opens the certificate PDF */
+.certs__link { display: block; border-radius: 50%; transition: transform .25s ease, box-shadow .25s ease; }
+.certs__link:hover { transform: scale(1.06); box-shadow: 0 6px 18px rgba(15, 26, 49, .18); }
+.certs__link:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; }
 
 /* ==========================================================================
    CTA
@@ -1614,6 +1574,17 @@ address { font-style: normal; }
 .ind-row:nth-child(even) .ind-row__media { order: 2; }
 .ind-row__media { overflow: hidden; border-radius: 4px; background: #e8edef; }
 .ind-row__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+/* Rows whose photo isn't a Figma export get the same dark shading the exported photos carry */
+.ind-row__media--shade { position: relative; }
+.ind-row__media--shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(0.108deg, rgba(0, 0, 0, .7) 0.167%, rgba(0, 0, 0, 0) 52.364%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, .32) 30.769%, rgba(0, 0, 0, .32) 71.154%);
+}
 .ind-row__body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; padding: 40px clamp(32px, 4.2vw, 60px); }
 .ind-row__title { font-size: 24px; font-weight: 700; line-height: normal; letter-spacing: -.5px; color: #09284b; }
 .ind-row__tagline { font-size: 16px; font-weight: 700; line-height: 19.5px; color: #09284b; }
@@ -1639,6 +1610,8 @@ address { font-style: normal; }
 .ind-partner__visit img { width: 20px; height: 20px; transition: transform .3s ease; }
 .ind-partner:hover { border-color: #09284b; box-shadow: 0 6px 18px rgba(9, 40, 75, .08); }
 .ind-partner:hover .ind-partner__visit img { transform: translate(3px, -3px); }
+/* Partner without a website link yet: name only, no hover */
+.ind-partner--static:hover { border-color: #dce2e6; box-shadow: none; }
 
 /* Tablet (768–1023px): no Figma frame — photo on top, copy below, two rows per line */
 @media (max-width: 1023px) {
@@ -1753,14 +1726,14 @@ address { font-style: normal; }
   .step__media .step__frame img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   /* Industries: desktop layout, scaled down */
-  .industries__inner { gap: 40px; }
-  .industries__body { gap: 16px; }
-  .industries__tabs { width: auto; gap: 5.2px; padding-left: 22px; }
+  .industries__head { margin-bottom: 32px; padding-left: var(--gutter); }
+  .industries__body { min-height: 600px; gap: 24px; padding-block: 48px; }
+  .industries__tabs { gap: 5.2px; padding-left: 22px; }
   .industries__tabs::before { width: 2px; }
-  .industries__tab { height: 31.2px; padding: 5.2px; font-size: 16px; }
+  .industries__tab { height: 34px; padding: 5.2px; font-size: 16px; }
   .industries__tab::before { left: -22px; width: 2px; }
-  .industries__panel { flex: 0 1 468px; min-height: 0; aspect-ratio: 468 / 286; align-self: flex-start; border-radius: 4px; }
-  .industries__caption { top: auto; bottom: 36px; left: 22px; max-width: 300px; gap: 10px; }
+  .industries__panel { flex: 0 1 300px; margin-right: 0; }
+  .industries__caption { gap: 10px; }
   .industries__name { font-size: 20px; }
   .industries__desc { font-size: 14px; font-weight: 400; }
 
@@ -1876,12 +1849,12 @@ address { font-style: normal; }
   .step__media { aspect-ratio: 343 / 200; }
 
   /* Industries: centred, wrapping pill buttons above the image */
-  .industries__inner { gap: 32px; }
-  .industries__body { flex-direction: column; gap: 24px; }
+  .industries__head { margin-bottom: 24px; }
+  .industries__body { flex-direction: column; min-height: 600px; gap: 32px; padding-block: 24px; }
   .industries__tabs {
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
     gap: 8px;
     padding-left: 0;
@@ -1896,10 +1869,11 @@ address { font-style: normal; }
     transition: color .2s ease, border-color .2s ease, background-color .2s ease;
   }
   .industries__tab::before { display: none; }
-  .industries__tab.is-active { border-color: var(--c-orange); background: rgba(255, 158, 22, .15); }
+  .industries__tab { background: rgba(15, 20, 26, .45); }
+  .industries__tab.is-active { border-color: var(--c-orange); background: rgba(255, 158, 22, .25); }
   .industries__tab:focus-visible { outline-offset: 2px; }
-  .industries__panel { flex: none; width: 100%; aspect-ratio: 343 / 420; border-radius: 6px; }
-  .industries__caption { left: 24px; right: 24px; bottom: 24px; max-width: none; gap: 12px; }
+  .industries__panel { flex: none; align-self: stretch; margin: auto 0 0; }
+  .industries__caption { gap: 12px; }
   .industries__name { font-size: 24px; }
   .industries__desc { font-size: 15px; font-weight: 700; line-height: 1.35; }
 
@@ -1986,8 +1960,8 @@ address { font-style: normal; }
   .post-card__more img { transition: transform .3s ease; }
   .post-card:hover .post-card__more img { transform: translate(3px, -3px); }
   /* Client logos grow slightly */
-  .client__box img { transition: transform .4s ease; }
-  .client:hover .client__box img { transform: scale(1.08); }
+  .client__img { transition: transform .4s ease; }
+  .client:hover .client__img { transform: scale(1.08); }
   /* Systems page cards: photo zooms gently, card lifts, arrow nudges diagonally */
   .sys-card:hover { border-color: #c9d2d8; box-shadow: 0 14px 32px rgba(9, 40, 75, .08); }
   .sys-card:hover .sys-card__media img { transform: scale(1.05); }
@@ -2019,41 +1993,70 @@ address { font-style: normal; }
 }
 
 /* ==========================================================================
-   Type scale — one set of sizes for every page.
-   Heading 48 · Subheading (card & item titles) 24 · Body 16 / 20 line height ·
-   Buttons 52 tall with 16px text. Tablet 40 / 22, mobile 32 / 20; body and
-   buttons stay the same everywhere. Kept last so it wins over the page rules
-   above. Small captions, labels, tags, form errors and the footer keep their
-   own sizes.
+   Type scale — one set of sizes for every page
+   Heading 1  Mona Sans 56  hero titles and banner (CTA) titles
+   Heading 2  Mona Sans 48  section and page titles
+   Subheading Arial 24      card, row and item titles
+   Body 1     Arial 20      hero and banner (CTA) text
+   Body 2     Arial 16 / 20 line height, everything else
+   Anything without a named font is Arial. Tablet and mobile scale the larger
+   sizes down; Body 2 and buttons stay the same everywhere. Kept last so it wins
+   over the page rules above. Small captions, labels, tags, form errors and the
+   footer keep their own sizes.
    ========================================================================== */
 :root {
-  --fs-heading: 48px;
-  --lh-heading: 1.2;
+  --fs-h1: 56px;
+  --lh-h1: 1.15;
+  --fs-h2: 48px;
+  --lh-h2: 1.2;
   --fs-sub: 24px;
   --lh-sub: 1.25;
+  --fs-body1: 20px;
+  --lh-body1: 26px;
   --fs-body: 16px;
   --lh-body: 20px;
   --btn-h: 52px;
   --fs-btn: 16px;
 }
-@media (max-width: 1023px) { :root { --fs-heading: 40px; --fs-sub: 22px; } }
-@media (max-width: 767px)  { :root { --fs-heading: 32px; --fs-sub: 20px; } }
+@media (max-width: 1023px) { :root { --fs-h1: 44px; --fs-h2: 40px; --fs-sub: 22px; --fs-body1: 18px; --lh-body1: 24px; } }
+@media (max-width: 767px)  { :root { --fs-h1: 34px; --fs-h2: 32px; --fs-sub: 20px; --fs-body1: 18px; --lh-body1: 24px; } }
 
-/* Headings: page titles, section titles, banner titles and big stat numbers */
+/* Heading 1 — Mona Sans: hero titles and banner (CTA) titles */
 .hero__title,
+.cta__title, .cta--systems .cta__title,
+.sys-hero__title, .sys-hero--about .sys-hero__title,
+.about-quality__title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-variation-settings: "wdth" 100;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: -0.01em;
+}
+
+/* Heading 2 — Mona Sans: section and page titles */
 .heading--36, .heading--48,
 .about .heading--36, .posts .heading--36, .past-events .heading--36,
 .partners__title, .systems__title, .expertise__title, .industries__title, .clients__title, .certs__title,
-.cta__title, .cta--systems .cta__title,
-.sys-hero__title, .sys-hero--about .sys-hero__title, .sys-list__title,
+.sys-list__title,
 .contact-intro__title, .contact-intro .contact-intro__title,
-.about-title, .about-benefits__title, .about-quality__title,
-.stats__value, .about-stat__value {
-  font-size: var(--fs-heading);
-  line-height: var(--lh-heading);
+.about-title, .about-benefits__title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-variation-settings: "wdth" 100;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: -0.01em;
 }
 
-/* Subheadings: card, row and item titles, plus the eyebrow above hero titles */
+/* Big stat numbers: Heading 2 size, set in Arial */
+.stats__value, .about-stat__value {
+  font-family: var(--f-body);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+/* Subheading — Arial: card, row and item titles, plus the eyebrow above hero titles */
 .system-card__title, .step__title, .industries__name, .industries__tab,
 .post-card__title, .post-card--featured .post-card__title, .event-row__name h3,
 .sys-hero__eyebrow, .sys-card__title,
@@ -2061,12 +2064,21 @@ address { font-style: normal; }
 .contact-block-title, .team-card__title,
 .about-step__title, .feature-card__title, .benefit__title, .about-cap__list h3, .about-quality__eyebrow,
 .ind-row__title {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-variation-settings: normal;
   font-size: var(--fs-sub);
   line-height: var(--lh-sub);
 }
 
-/* Body text */
-.hero__lead, .cta__lead, .cta--systems .cta__lead,
+/* Body 1 — Arial: hero and banner (CTA) text */
+.hero__lead, .cta__lead, .cta--systems .cta__lead, .about-quality__lead {
+  font-family: var(--f-body);
+  font-size: var(--fs-body1);
+  line-height: var(--lh-body1);
+}
+
+/* Body 2 — Arial: everything else */
 .about__copy, .stats__label, .partner__desc, .systems__intro,
 .system-card__desc, .step__label, .step__desc, .industries__desc,
 .page-intro__lead, .next-event__lead, .next-event__details dd,
@@ -2077,8 +2089,9 @@ address { font-style: normal; }
 .contact-link, .link-card__desc, .team-card__desc, .team-card__row, .office-card__address,
 .about-intro__lead, .about-stat__label, .about-process__lead, .about-step__desc,
 .feature-card__desc, .feature-card__list, .about-benefits__lead, .benefit__desc,
-.about-cap__lead, .about-cap__list p, .about-quality__lead,
+.about-cap__lead, .about-cap__list p,
 .ind-row__tagline, .ind-row__desc {
+  font-family: var(--f-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
 }
@@ -2099,4 +2112,162 @@ address { font-style: normal; }
 .ind-partner { min-height: var(--btn-h); }
 @media (max-width: 767px) {
   .enquiry__submit { height: var(--btn-h); }
+}
+
+/* ==========================================================================
+   Home header over the hero
+   Figma "Navigation" (584:452): 12% black tint, white links, over the hero photo.
+   Figma "navigation1" (584:426): solid white with a soft shadow once scrolled
+   (js/main.js adds .is-solid on scroll, and while the mobile menu is open).
+   ========================================================================== */
+.site-header--overlay {
+  background: rgba(0, 0, 0, .12);
+  transition: background-color .3s ease, box-shadow .3s ease;
+}
+.site-header--overlay.is-solid {
+  background: var(--c-white);
+  box-shadow: 0 0 7.5px rgba(0, 0, 0, .14);
+}
+@media (min-width: 1024px) {
+  .site-header--overlay:not(.is-solid) .site-nav__link { color: var(--c-white); }
+  .site-header--overlay:not(.is-solid) .site-nav__link:hover { color: var(--c-orange-light); }
+}
+.site-header--overlay .site-nav__link { transition: color .3s ease; }
+.site-header--overlay:not(.is-solid) .site-header__toggle span { background: var(--c-white); }
+
+/* The hero slides up under the header so the photo starts at the top of the page;
+   its content keeps the same position below the header */
+.site-header--overlay + main .hero {
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: var(--header-h);
+  min-height: calc(770px + var(--header-h));
+}
+@media (max-width: 1023px) {
+  .site-header--overlay + main .hero { min-height: calc(613px + var(--header-h)); }
+}
+@media (max-width: 767px) {
+  .site-header--overlay + main .hero { min-height: calc(560px + var(--header-h)); }
+}
+
+/* ==========================================================================
+   Inner pages header — Figma "navigation1" (584:426): solid white with a soft
+   shadow instead of a bottom rule
+   ========================================================================== */
+.site-header:not(.site-header--overlay) {
+  border-bottom: 0;
+  background: var(--c-white);
+  box-shadow: 0 0 7.5px rgba(0, 0, 0, .14);
+}
+
+/* About, Industries and Our systems — Figma "navigation 2" (615:642): plain white with
+   no shadow at the top of the page, then "navigation1" (soft shadow) once scrolled */
+.site-header--plain { transition: box-shadow .3s ease; }
+.site-header--plain:not(.is-solid) { box-shadow: none; }
+
+/* ==========================================================================
+   Full-width hero photos (About, Our systems, Industries) — edge to edge, no
+   rounded card. Contact keeps its own layout. Copy lines up with the page content.
+   ========================================================================== */
+.sys-hero { width: 100%; max-width: none; margin: 0; border-radius: 0; }
+.sys-hero__copy,
+.sys-hero--about .sys-hero__copy {
+  padding-left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+  padding-right: var(--gutter);
+}
+@media (max-width: 767px) {
+  .sys-hero__copy,
+  .sys-hero--about .sys-hero__copy { padding: 0 var(--gutter) 24px; }
+}
+
+/* No all-caps text: titles and labels show as written */
+.hero__title, .cta__title { text-transform: none; }
+
+/* Home header over the hero: stronger tint so the links stay readable on the photo */
+.site-header--overlay { background: rgba(0, 0, 0, .35); }
+
+/* Partners background photo: crop to fill instead of stretching, at every width */
+.partners__bg img { display: block; object-fit: cover; object-position: center bottom; }
+/* Room for the 56px hero titles on the full-width heroes */
+.sys-hero__title { max-width: 900px; }
+@media (max-width: 1023px) { .sys-hero__title { max-width: 620px; } }
+@media (max-width: 767px)  { .sys-hero__title { max-width: none; } }
+
+/* Homepage stats: number and label start on the same left edge; label in capitals */
+.stats__item { align-items: flex-start; height: auto; text-align: left; gap: 14px; }
+.stats__label { text-transform: uppercase; letter-spacing: .02em; }
+
+/* Header content stays within the 1440px desktop frame and centres on wider screens;
+   the header background still runs the full width of the window */
+.site-header__inner { width: 100%; max-width: var(--container); margin-inline: auto; }
+
+/* Homepage Industries panel: same 1440px desktop frame as the header; centred on wider screens */
+.industries__body { max-width: var(--container); margin-inline: auto; }
+
+/* Every industry row keeps the Paper & Pulp spacing: the photo fills its slot instead of
+   setting the row height, so taller photos can't stretch a row */
+.ind-row__media { position: relative; }
+.ind-row__media img { position: absolute; inset: 0; }
+
+/* Long partner names (e.g. SACHSENRÖDER) wrap inside the card on small screens
+   instead of pushing the row wider than the screen */
+@media (max-width: 1023px) {
+  .ind-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ind-row { min-width: 0; }
+}
+@media (max-width: 767px) {
+  .ind-list { grid-template-columns: minmax(0, 1fr); }
+  .ind-partner { flex-wrap: wrap; gap: 4px 16px; }
+}
+
+/* ==========================================================================
+   About intro + KPIs — exactly as Figma "Intro" (481:1337): lead Arial 22/33,
+   stat numbers Arial 52/52, labels 13/19, 2 × 2 grid with 40px gaps
+   ========================================================================== */
+.about-intro .about-intro__lead { gap: 24px; font-size: 22px; line-height: 33px; color: #182330; }
+.about-intro .about-stat { gap: 10px; }
+.about-intro .about-stat__value { font-family: var(--f-body); font-size: 52px; line-height: 52px; letter-spacing: -.02em; color: var(--c-body); }
+.about-intro .about-stat__label { max-width: none; font-size: 13px; line-height: 19px; color: #62686c; }
+@media (max-width: 1023px) {
+  .about-intro .about-intro__lead { font-size: 20px; line-height: 30px; }
+  .about-intro .about-stat__value { font-size: 44px; line-height: 44px; }
+}
+@media (max-width: 767px) {
+  .about-intro .about-intro__lead { font-size: 18px; line-height: 27px; }
+  .about-intro .about-stat__value { font-size: 36px; line-height: 40px; }
+  .about-intro .about-stat__label br { display: none; }
+}
+
+/* Industries rows — spacing from Figma "Industry / 05 Paper & Pulp" (502:454):
+   12px between title, tagline and paragraph, 28px before "Technology partner",
+   12px from the label to the partner cards */
+.ind-row__body { gap: 12px; }
+.ind-row__label { margin-top: 16px; }
+
+/* Homepage "About Nadrix": the whole section centres under the title. Each stat keeps
+   its number and label on one left edge, but sizes to its content so the row of
+   stats is centred as a group */
+.stats { justify-content: center; }
+.stats__item { flex: 0 0 auto; width: auto; }
+@media (min-width: 1024px) {
+  .stats { flex-wrap: nowrap; column-gap: 112px; }
+}
+@media (max-width: 1023px) {
+  .stats { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 32px 72px; }
+}
+@media (max-width: 767px) {
+  .stats { gap: 28px 40px; }
+}
+@media (max-width: 767px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, max-content)); }
+  .stats__item { min-width: 0; }
+  .stats__label { white-space: normal; }
+}
+
+/* Homepage KPIs: number and label centred on each other within every stat */
+.stats__item { align-items: center; text-align: center; }
+@media (max-width: 1023px) {
+  .stats { justify-items: center; }
+}
+@media (max-width: 767px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
